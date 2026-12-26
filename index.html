@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026《R语言》完整复习提纲（教材 + 作业 + 标准答案）</title>
+<style>
+:root{--bg:#f5f7fb;--panel:#ffffff;--ink:#1e293b;--muted:#64748b;--line:#e2e8f0;--navy:#12304f;--blue:#1d4ed8;--blue-soft:#eff6ff;--teal:#0f766e;--teal-soft:#f0fdfa;--amber:#b45309;--amber-soft:#fffbeb;--code:#0f172a;--code-bg:#f8fafc;--out:#0f5132;--out-bg:#f0fdf4;--shadow:0 1px 3px rgba(15,23,42,.06),0 6px 18px rgba(15,23,42,.04)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC","Segoe UI",system-ui,sans-serif;line-height:1.72;font-size:15px}
+a{color:var(--blue);text-decoration:none}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:286px;flex:0 0 286px;background:#10253d;color:#dbeafe;position:sticky;top:0;height:100vh;overflow-y:auto;padding:22px 16px 40px}
+.sidebar h2{font-size:17px;margin:0 0 4px;color:#fff;letter-spacing:.3px}
+.sidebar .sub{font-size:12px;color:#93c5fd;margin-bottom:18px}
+.navgroup{margin-bottom:18px}
+.navgroup .glabel{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#93c5fd;padding:0 8px;margin-bottom:6px;font-weight:700}
+.navgroup a{display:block;color:#cbd5e1;font-size:13px;padding:6px 9px;border-radius:6px;margin:2px 0;line-height:1.45}
+.navgroup a:hover{background:#1e3a5f;color:#fff}
+.main{flex:1;min-width:0;padding:0 34px 70px;max-width:1280px;margin:0 auto}
+.hero{background:linear-gradient(125deg,#12304f 0%,#1e40af 100%);color:#fff;padding:34px 36px 28px;border-radius:0 0 16px 16px;margin:0 -34px 20px}
+.hero h1{margin:0 0 8px;font-size:27px;letter-spacing:.5px}
+.hero p{margin:0;color:#dbeafe;font-size:14px;max-width:920px}
+.sources{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+.sources span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);padding:4px 10px;border-radius:20px;font-size:12px}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 22px}
+.stat{flex:1;min-width:130px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px;box-shadow:var(--shadow)}
+.stat .num{font-size:24px;font-weight:700;color:var(--navy);line-height:1.2}
+.stat .lbl{font-size:12px;color:var(--muted)}
+.toolbar{position:sticky;top:0;z-index:20;background:rgba(245,247,251,.94);backdrop-filter:blur(6px);padding:10px 0 12px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.toolbar input{flex:1;min-width:220px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;font-size:14px;background:#fff}
+.toolbar button{border:1px solid var(--line);background:#fff;color:var(--ink);padding:8px 13px;border-radius:8px;cursor:pointer;font-size:13px}
+.toolbar button:hover{border-color:var(--blue);color:var(--blue)}
+.toolbar .hint{font-size:12px;color:var(--muted)}
+.part-title{font-size:21px;color:var(--navy);margin:34px 0 6px;padding-left:12px;border-left:4px solid var(--blue)}
+.part-desc{color:var(--muted);font-size:13px;margin:0 0 16px}
+.topic{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin:0 0 20px;box-shadow:var(--shadow)}
+.topic-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.topic-head h3{margin:0;font-size:18px;color:var(--navy)}
+.topic-tag{background:var(--blue-soft);color:var(--blue);font-size:11px;font-weight:700;padding:3px 9px;border-radius:5px;letter-spacing:.5px}
+.outline-line{background:#f8fafc;border:1px dashed #cbd5e1;border-radius:8px;padding:9px 13px;font-size:13.5px;color:#334155;margin-bottom:16px}
+.bookbox,.hwbox{margin-bottom:16px}
+.box-title{font-size:13.5px;font-weight:700;color:var(--navy);margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.box-subtitle{font-size:13px;font-weight:700;color:var(--teal);margin:12px 0 6px}
+.bookref{font-size:13px;color:var(--muted);margin:4px 0 10px}
+.bookpoints{margin:0;padding-left:20px;font-size:14px}
+.bookpoints li{margin-bottom:7px}
+.hwitem{margin:10px 0}
+.hwmeta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:5px}
+.hwfile{font-family:Consolas,monospace;font-size:12px;background:#eef2ff;color:#3730a3;padding:2px 8px;border-radius:5px}
+.hwtopic{font-size:12.5px;color:var(--muted)}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.note{border-radius:9px;padding:12px 14px;font-size:13.5px}
+.note .box-title{border-bottom-color:rgba(0,0,0,.08)}
+.note.rec{background:var(--teal-soft);border:1px solid #99f6e4}
+.note.warn{background:var(--amber-soft);border:1px solid #fde68a}
+.note p{margin:6px 0 0}
+.note ul{margin:6px 0 0;padding-left:18px}
+.note li{margin-bottom:5px}
+.codewrap,.outwrap{border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:8px 0}
+.codelabel,.outlabel{font-size:11.5px;font-weight:600;color:var(--muted);background:#eef2f7;padding:4px 11px;display:flex;justify-content:space-between;align-items:center}
+.copy{border:0;background:transparent;color:var(--blue);font-size:11.5px;cursor:pointer;padding:1px 5px}
+.copy:hover{text-decoration:underline}
+pre{margin:0;padding:11px 13px;overflow-x:auto;font-family:Consolas,"Cascadia Mono","Courier New",monospace;font-size:13px;line-height:1.6;white-space:pre}
+pre.code{background:var(--code-bg);color:var(--code)}
+pre.code.small{font-size:12.5px}
+pre.output{background:var(--out-bg);color:var(--out)}
+.subsection{margin:18px 0 6px;padding-top:14px;border-top:1px solid var(--line)}
+.subsection:first-of-type{border-top:0;padding-top:0}
+.subsection h4{margin:0 0 12px;font-size:15px;color:var(--navy);background:var(--blue-soft);display:inline-block;padding:4px 11px;border-radius:6px}
+.qcard{border:1px solid var(--line);border-radius:10px;margin:0 0 14px;overflow:hidden;background:#fff}
+.qhead{display:flex;gap:10px;align-items:flex-start;padding:11px 14px;background:#f8fafc;border-bottom:1px solid var(--line)}
+.qnum{font-family:Consolas,monospace;font-size:12px;font-weight:700;color:#fff;background:var(--blue);border-radius:5px;padding:2px 7px;flex:0 0 auto;margin-top:1px}
+.qtext{font-size:14px;font-weight:600;color:#0f172a}
+.qbody{padding:10px 14px 14px}
+.explain{margin-top:9px;display:flex;gap:9px;align-items:flex-start;font-size:13.5px;color:#334155;background:#f8fafc;border-left:3px solid var(--teal);padding:8px 11px;border-radius:0 6px 6px 0}
+.explain-tag{flex:0 0 auto;font-size:11.5px;font-weight:700;color:var(--teal);background:#ccfbf1;padding:1px 6px;border-radius:4px;margin-top:2px}
+.explain p{margin:0}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+th,td{border-bottom:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:#eef2f7;color:var(--navy);font-weight:700}
+tr:last-child td{border-bottom:0}
+td.mono{font-family:Consolas,monospace;font-size:12.5px;color:#3730a3;white-space:nowrap}
+.submit{background:var(--amber-soft);border:1px solid #fde68a;border-radius:10px;padding:14px 18px;font-size:13.5px;margin-top:18px}
+.submit strong{color:var(--amber)}
+.empty{display:none;text-align:center;padding:30px;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:10px}
+footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+@media (max-width:960px){.sidebar{display:none}.main{padding:0 16px 50px}.hero{margin:0 -16px 16px;border-radius:0 0 12px 12px}.twocol{grid-template-columns:1fr}}
+@media print{.sidebar,.toolbar,.copy{display:none!important}.main{padding:0;max-width:none}.hero{margin:0;border-radius:0}.topic,.qcard{box-shadow:none;break-inside:avoid}.hero{background:#12304f!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}pre{white-space:pre-wrap}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+  <h2>2026《R语言》复习</h2>
+  <div class="sub">教材 · 作业 · 标准答案与解析</div>
+  <div class="navgroup"><div class="glabel">第一部分 · 提纲一</div><a href="#s1">1. 向量创建与基础函数</a><a href="#s2">2. 矩阵构造、提取与合并</a><a href="#s3">3. 列表与 apply 族函数</a><a href="#s4">4. 数据框操作与条件变换</a><a href="#s5">5. 因子、分组汇总与水平控制</a></div>
+  <div class="navgroup"><div class="glabel">第二部分 · 复习题标准答案</div><a href="#q1">1. c()、rep()、seq()、sort()、length()</a><a href="#q2">2. matrix、dim、矩阵提取、rbind</a><a href="#q3">3. list、合并列表、lapply、sapply、unlist</a><a href="#q4">4. data.frame、增行列、ifelse、筛选行、median、rownames</a><a href="#q5">5. factor、as.factor、as.character、tapply、sum、gl</a></div>
+  <div class="navgroup"><div class="glabel">第三部分 · 速查与提交</div>
+    <a href="#homework-map">15 份作业与教材对照</a>
+    <a href="#submit">提交格式与临考提醒</a>
+  </div>
+</aside>
+<main class="main">
+<header class="hero">
+  <h1>2026《R语言》完整复习提纲</h1>
+  <p>以《2026《R》复习提纲.docx》为主线，结合《R语言编程艺术》教材对应章节、15 份课程作业 R 脚本、复习题解答 PPT 与复习课录音整理；全部 56 道复习题给出标准答案代码、R 实测运行结果与逐题解释。</p>
+  <div class="sources">
+    <span>教材：R语言编程艺术（Matloff）</span>
+    <span>作业：15 份 .R / .r 脚本</span>
+    <span>复习题解答 PPT（36 页）</span>
+    <span>复习课录音转写</span>
+    <span>R 4.5.3 实测核对</span>
+  </div>
+</header>
+<div class="stats">
+  <div class="stat"><div class="num">5</div><div class="lbl">提纲一大模块</div></div>
+  <div class="stat"><div class="num">28</div><div class="lbl">复习题小节</div></div>
+  <div class="stat"><div class="num">56</div><div class="lbl">复习题标准答案</div></div>
+  <div class="stat"><div class="num">15</div><div class="lbl">课程作业 R 文件</div></div>
+</div>
+<div class="toolbar">
+  <input id="search" type="search" placeholder="搜索复习题：输入题号、函数名或关键词，如 rep、drop、ifelse、levels…">
+  <button type="button" onclick="toggleCards(true)">展开全部</button>
+  <button type="button" onclick="toggleCards(false)">折叠全部</button>
+  <button type="button" onclick="window.print()">打印 / 存为 PDF</button>
+  <span class="hint" id="count">共 56 道标准答案</span>
+</div>
+
+<h2 class="part-title" id="part1">第一部分　提纲一：知识点、教材对应与作业实例</h2>
+<p class="part-desc">每个模块按「提纲要求 → 教材章节与知识要点 → 作业中符合的实例代码 → 录音强调与易错点」组织。教材页码为书中印刷页码（PDF 页码 = 印刷页码 + 19）。</p>
+
+<section class="topic" id="s1">
+  <div class="topic-head"><span class="topic-tag">提纲一</span><h3>1. 向量创建与基础函数</h3></div>
+  <div class="outline-line"><strong>提纲要求：</strong>c()；:；rep()（times / each）；seq()（from, to, by, length.out）；sort()（decreasing）；length()</div>
+  <div class="bookbox">
+    <div class="box-title">教材对应章节 · 《R语言编程艺术》（Norman Matloff 著；陈堰平、邱怡轩、潘岚锋、熊熹译，机械工业出版社，2013）</div>
+    <p class="bookref">第 1 章 1.4.1「向量，R 语言中的战斗机」（印刷页 8–9）、1.4.2「字符串」（页 9）；第 2 章 2.1.2「获取向量长度」（页 23）、2.4「常用的向量运算」（页 26–29）、2.4.3「用 : 运算符创建向量」（页 28）、2.4.4「使用 seq() 创建向量」（页 28–29）、2.4.5「使用 rep() 重复向量常数」（页 29–30）；第 8 章 8.3「排序」（页 165）</p>
+    <div class="box-subtitle">书本相关知识要点</div>
+    <ol class="bookpoints"><li>R 中不存在标量，单个数字本质上是长度为 1 的向量；向量所有元素必须属于同一种模式（数值型、字符型或逻辑型）。c 表示 concatenate（连接），把若干一元向量或已有向量首尾相接（1.4.1，页 8）。</li><li>冒号运算符 : 生成步长为 1 的等差序列，如 5:8 得到 5 6 7 8，5:1 得到 5 4 3 2 1。注意优先级：: 高于减号，故 1:i-1 先算 1:i 再减 1，1:(i-1) 才表示 1 到 i-1；当长度为 0 时 1:length(x) 会产生 c(1,0)，书中建议用 seq(x) / seq_along(x) 避免（2.4.3，页 28；2.4.4，页 29）。</li><li>seq(from, to, by, length.out) 比 : 更一般：by 指定步长，length.out 指定生成元素的总个数并由 R 自动推算等距步长；from &gt; to 时取负步长可生成递减序列（2.4.4，页 28–29）。</li><li>rep(x, times) 把 x 当作一个整体重复 times 次；rep(x, each) 让 x 的每个分量各自重复 each 次。教材 2.4.5 明确以 rep(c(5,12,13), each=2) 说明 each 的“交替重复”含义（页 29–30）。</li><li>length() 返回向量长度（分量个数），是编写循环 for (i in 1:length(x)) 时最常用的函数（2.1.2，页 23）。</li><li>sort(x, decreasing = FALSE) 返回排序后的新向量而不修改原向量；decreasing = TRUE 为降序。若需要排序后的原下标，应使用 order()（8.3，页 165）。</li></ol>
+  </div>
+  <div class="hwbox">
+    <div class="box-title">作业中的对应实例（R 文件）</div>
+    <div class="hwitem"><div class="hwmeta"><span class="hwfile">24105021021方婧瑜1(1).R · 第 1–5 题</span><span class="hwtopic">c()、:、rep(each/times)、length()</span></div><div class="codewrap"><div class="codelabel">作业原代码摘录<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code small"><code>vec1 &lt;- c(1, 2, 3, 4, 5)
+vec2 &lt;- 10:20
+vec3 &lt;- rep(c(1, 2), each = 3)
+vec4 &lt;- rep(c(1, 2, 3), times = 3)
+len5 &lt;- length(c(&quot;a&quot;, &quot;b&quot;, &quot;c&quot;, &quot;d&quot;))</code></pre></div></div><div class="hwitem"><div class="hwmeta"><span class="hwfile">24105021021方婧瑜1(1).R · 第 16、17 题</span><span class="hwtopic">seq(by) 与 sort(decreasing)</span></div><div class="codewrap"><div class="codelabel">作业原代码摘录<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code small"><code>seq16 &lt;- seq(from = 0, to = 1, by = 0.2)
+vec17 &lt;- c(5, -1, 3, 0)
+sorted17 &lt;- sort(vec17, decreasing = TRUE)</code></pre></div></div><div class="hwitem"><div class="hwmeta"><span class="hwfile">24105021021方婧瑜1(1).R · 第 21(c)(d) 题</span><span class="hwtopic">递减 seq(by) 与定长 seq(length.out)</span></div><div class="codewrap"><div class="codelabel">作业原代码摘录<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code small"><code>vec21c &lt;- seq(from = 5, to = -11, by = -0.3)
+vec21d &lt;- seq(from = 5, to = -11, length.out = 10)</code></pre></div></div><div class="hwitem"><div class="hwmeta"><span class="hwfile">24105021021方婧瑜9.R · 第 12、13 题</span><span class="hwtopic">order() 返回排序索引（与 sort() 对照）</span></div><div class="codewrap"><div class="codelabel">作业原代码摘录<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code small"><code>x=c(5,3,8,1,9)
+order(x)
+order(c(&quot;banana&quot;,&quot;apple&quot;,&quot;cherry&quot;))</code></pre></div></div>
+  </div>
+  <div class="twocol">
+    <div class="note rec"><div class="box-title">复习课录音强调</div><p>复习课录音逐题讲解本模块：c() 建向量与拼接；rep 的 times 与 each “一定要区别开来”；seq 的 from（起点）、to（终点）、by（步长）、length.out（分量个数）；sort 的 decreasing 默认 FALSE，升序时可省略；length() 用来“数一数向量里有几个分量”。</p></div>
+    <div class="note warn"><div class="box-title">易错点与考点</div><ul><li>c(c(1,2,3), c(10,20)) 与 c(1,2,3,10,20) 等价；c() 中同时放数值和字符串会把数值强制转成字符。</li><li>rep(c(1,2), times=3) → 1 2 1 2 1 2；rep(c(1,2), each=3) → 1 1 1 2 2 2，二者顺序完全不同。</li><li>seq(from=1, to=10, length.out=5) 的步长是 (10-1)/(5-1)=3.25，结果为 1.00 3.25 5.50 7.75 10.00，不是整数序列。</li></ul></div>
+  </div>
+</section>
+<section class="topic" id="s2">
+  <div class="topic-head"><span class="topic-tag">提纲一</span><h3>2. 矩阵构造、提取与合并</h3></div>
+  <div class="outline-line"><strong>提纲要求：</strong>matrix()（nrow, ncol, byrow）；dim() 向量转矩阵；行/列的向量形式与子矩阵形式提取；rbind()</div>
+  <div class="bookbox">
+    <div class="box-title">教材对应章节 · 《R语言编程艺术》（Norman Matloff 著；陈堰平、邱怡轩、潘岚锋、熊熹译，机械工业出版社，2013）</div>
+    <p class="bookref">第 1 章 1.4.3「矩阵」（页 9–10）；第 3 章「矩阵和数组」3.1「创建矩阵」（页 49–50）、3.2.2「矩阵索引」（页 51）、3.4「增加或删除矩阵的行或列」（页 61）、3.5「向量与矩阵的差异」（页 65）、3.6「避免意外降维」（页 66–67）；第 5 章 5.2.3「使用 rbind() 和 cbind() 等函数」（页 89）</p>
+    <div class="box-subtitle">书本相关知识要点</div>
+    <ol class="bookpoints"><li>矩阵是带有 dim 属性（行数和列数）的特殊向量，R 矩阵按列存储：先存第一列，再存第二列，依此类推。matrix(data, nrow, ncol) 默认按列填充；byrow = TRUE 只改变数据填入顺序，矩阵在内存中仍按列存储（3.1，页 49–50）。</li><li>给向量赋值 dim 属性即可转为矩阵：v &lt;- c(1,2,3,4); dim(v) &lt;- c(2,2)，依然按列填充。dim()/nrow()/ncol() 可读取维度信息（3.5，页 65–66）。</li><li>矩阵用双下标 m[i, j] 索引；m[i, ] 提取第 i 行、m[, j] 提取第 j 列，若只取一行或一列，R 默认自动“降维”为向量，丢失 dim 属性（3.2.2、3.6，页 51、66–67）。</li><li>要保留子矩阵形式，必须设置 drop = FALSE：m[1, , drop = FALSE] 得到 1×3 子矩阵，m[, 2, drop = FALSE] 得到 2×1 子矩阵。教材 3.6 举例说明在批量矩阵运算中意外降维会导致程序出错（页 67）。</li><li>rbind() 按行绑定（row bind），可把两个等长向量合并为 2 行矩阵，或在已有矩阵下方追加新行；cbind() 按列绑定；对数据框同样适用，要求列数/行数匹配（1.4.3 页 10；5.2.3 页 89）。</li></ol>
+  </div>
+  <div class="hwbox">
+    <div class="box-title">作业中的对应实例（R 文件）</div>
+    <div class="hwitem"><div class="hwmeta"><span class="hwfile">24105021021方婧瑜2.R · 第 1、2、4、5 题</span><span class="hwtopic">matrix(byrow) 与 * / %*% 的区别</span></div><div class="codewrap"><div class="codelabel">作业原代码摘录<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code small"><code>A &lt;- matrix(1:9, nrow = 3, ncol = 3, byrow = TRUE)
+B &lt;- matrix(c(3, 7, 2, 1, 5, 2, 0, 8, 6), nrow = 3, ncol = 3, byrow = FALSE)
+A * B
+A %*% B</code></pre></div></div><div class="hwitem"><div class="hwmeta"><span class="hwfile">24105021021方婧瑜2.R · 第 10、11、12 题</span><span class="hwtopic">行/列提取：向量形式与 drop = FALSE 子矩阵形式</span></div><div class="codewrap"><div class="codelabel">作业原代码摘录<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code small"><code>B[2, ]
+B[2, , drop = FALSE]
+B[, 3]
+B[, 3, drop = FALSE]
+B[1:2, 2:3]</code></pre></div></div><div class="hwitem"><div class="hwmeta"><span class="hwfile">24105021021方婧瑜2.R · 第 15、16 题</span><span class="hwtopic">rbind() / cbind() 与行列命名</span></div><div class="codewrap"><div class="codelabel">作业原代码摘录<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code small"><code>rbind(A, B)
+cbind(A, B)
+rownames(B) &lt;- c(&quot;R1&quot;, &quot;R2&quot;, &quot;R3&quot;)
+colnames(B) &lt;- c(&quot;C1&quot;, &quot;C2&quot;, &quot;C3&quot;)</code></pre></div></div><div class="hwitem"><div class="hwmeta"><span class="hwfile">24105021021方婧瑜2.R · 第 21–24 题</span><span class="hwtopic">按行/列调用函数 apply、colMeans、rowSums</span></div><div class="codewrap"><div class="codelabel">作业原代码摘录<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code small"><code>colMeans(B)
+rowSums(B)
+apply(B, 2, max)
+apply(B, 1, sd)</code></pre></div></div><div class="hwitem"><div class="hwmeta"><span class="hwfile">24105021021方婧瑜3.r · 第 4 题</span><span class="hwtopic">length() 与 dim() 在三维数组上的差异</span></div><div class="codewrap"><div class="codelabel">作业原代码摘录<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code small"><code>length(arr3)
+dim(arr3)
+dimnames(arr3)</code></pre></div></div>
+  </div>
+  <div class="twocol">
+    <div class="note rec"><div class="box-title">复习课录音强调</div><p>复习课强调：matrix 的 nrow 是行数、ncol 是列数、byrow 控制按行填充（默认 FALSE 按列）；dim() 把向量转成矩阵仍按列填充；提取单行/单列“向量形式”用 m[1, ] / m[, 2]，保留子矩阵形式用 drop = FALSE（“不丢掉行数列数结构”）；rbind 按行合并，新增行的分量个数必须与原矩阵列数相同。</p></div>
+    <div class="note warn"><div class="box-title">易错点与考点</div><ul><li>matrix(1:6, 2, 3) 按列填充得第 1 行 1 3 5、第 2 行 2 4 6；matrix(1:6, 2, 3, byrow=TRUE) 得第 1 行 1 2 3、第 2 行 4 5 6。</li><li>m[, 2, drop = FALSE] 输出中该列显示为 [,1]，因为它仍是矩阵，只是子矩阵中只剩一列，并非原矩阵的第 2 列编号丢失。</li><li>rbind(m1, c(7,8,9)) 要求向量长度等于 m1 的列数，否则报错。</li></ul></div>
+  </div>
+</section>
+<section class="topic" id="s3">
+  <div class="topic-head"><span class="topic-tag">提纲一</span><h3>3. 列表与 apply 族函数</h3></div>
+  <div class="outline-line"><strong>提纲要求：</strong>list()；合并两个列表；lapply()；sapply()；unlist()</div>
+  <div class="bookbox">
+    <div class="box-title">教材对应章节 · 《R语言编程艺术》（Norman Matloff 著；陈堰平、邱怡轩、潘岚锋、熊熹译，机械工业出版社，2013）</div>
+    <p class="bookref">第 1 章 1.4.4「列表」（页 10–11）；第 4 章「列表」4.1「创建列表」（页 71–72）、4.2「列表的常规操作」（页 72–75）、4.4「在列表上使用 apply 系列函数」4.4.1「lapply() 和 sapply() 的使用」（页 79–80）；第 5 章 5.4.1「在数据框上应用 lapply() 和 sapply() 函数」（页 95）</p>
+    <div class="box-subtitle">书本相关知识要点</div>
+    <ol class="bookpoints"><li>普通向量是“原子型”向量，元素必须同类型；列表是“递归型”向量，各组件可以是不同类型，是数据框与面向对象编程的基础。list(name=&quot;Joe&quot;, salary=55000, union=T) 中各组件名称为标签（tags），标签可选但推荐命名（4.1，页 71–72）。</li><li>访问列表组件有三种方式：lst$name、lst[[&quot;name&quot;]] / lst[[i]]（返回组件本身的类型）、lst[i]（返回子列表）。用 c(L1, L2) 可把多个列表拼接成一个列表，标签一并保留或按位置依次编号（4.2.1、4.2.2，页 72–75）。</li><li>lapply(X, FUN) 对列表（或强制转成列表的向量）每个组件调用 FUN，始终返回列表；教材示例 lapply(list(1:3, 25:29), median) 返回包含 2 和 27 的列表（4.4.1，页 79）。</li><li>sapply(X, FUN) 是 lapply 的简化版本，会尽可能把结果简化为向量或矩阵；当各组件返回结果长度一致且类型相同时返回向量。教材以 sapply 处理列表组件的简化结果作说明（4.4.1，页 79）。</li><li>unlist() 将列表“去列表化”展开为普通原子型向量，并按类型优先级 NULL &lt; 逻辑 &lt; 整型 &lt; 实型 &lt; 复数 &lt; 列表 &lt; 表达式 统一存储模式；若混合字符与数值，结果通常全转为字符向量（4.4.1 前后，页 78–79）。</li></ol>
+  </div>
+  <div class="hwbox">
+    <div class="box-title">作业中的对应实例（R 文件）</div>
+    <div class="hwitem"><div class="hwmeta"><span class="hwfile">24105021021方婧瑜3（2）.R · 第 1、7 题</span><span class="hwtopic">list() 创建带标签列表与 c() 合并列表</span></div><div class="codewrap"><div class="codelabel">作业原代码摘录<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code small"><code>student.info&lt;-list(name=c(&quot;Mike&quot;,&quot;Rose&quot;,&quot;Jack&quot;),
+                   age=as.integer(c(20,21,19)),
+                   course=c(&quot;统计学&quot;,&quot;机器学习&quot;,&quot;数据可视化&quot;),
+                   grade=as.double(c(85,92,78)),
+                   pass=c(TRUE,TRUE,FALSE))
+c(list(1,2),list(&quot;a&quot;,&quot;b&quot;))</code></pre></div></div><div class="hwitem"><div class="hwmeta"><span class="hwfile">24105021021方婧瑜3（2）.R · 第 8、9、12、22 题</span><span class="hwtopic">lapply() 按组件调用 mean / sort / 匿名函数 / toupper</span></div><div class="codewrap"><div class="codelabel">作业原代码摘录<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code small"><code>lapply(list(c(1,2,3),c(4,5,6)),mean)
+lapply(list(x=c(1,7,3),y=c(4,1,6)),sort)
+lapply(list(1:3,4:6),function(x) x*2)
+lapply(list(fruit1=&quot;apple&quot;,fruit2=&quot;banana&quot;),toupper)</code></pre></div></div><div class="hwitem"><div class="hwmeta"><span class="hwfile">24105021021方婧瑜3（2）.R · 第 11、15、16、24 题</span><span class="hwtopic">sapply() 返回向量并用于逻辑筛选</span></div><div class="codewrap"><div class="codelabel">作业原代码摘录<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code small"><code>lst11&lt;-list(a=1:3,b=&quot;text&quot;,c=5)
+lst11[sapply(lst11,is.numeric)]
+sapply(list(1,&quot;a&quot;,TRUE),typeof)
+sapply(list(1:3,4:6),length)
+sapply(c2,max)</code></pre></div></div><div class="hwitem"><div class="hwmeta"><span class="hwfile">24105021021方婧瑜3（2）.R · 第 14 题</span><span class="hwtopic">unlist() 去列表化</span></div><div class="codewrap"><div class="codelabel">作业原代码摘录<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code small"><code>unlist(list(1,2,3))</code></pre></div></div><div class="hwitem"><div class="hwmeta"><span class="hwfile">24105021021方婧瑜9.R · 第 26 题</span><span class="hwtopic">自定义函数返回列表（打包多个结果）</span></div><div class="codewrap"><div class="codelabel">作业原代码摘录<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code small"><code>seT=function(x,y)
+  list(union=union(x,y),
+       intersect=intersect(x,y),
+       symdiff=union(setdiff(x,y),setdiff(y,x)),
+       subset=all(x%in%y),
+       first=x[1]%in%y)</code></pre></div></div><div class="hwitem"><div class="hwmeta"><span class="hwfile">24105021021方婧瑜R.4.R · 第一部分</span><span class="hwtopic">数据框上 apply / sapply / lapply 对照</span></div><div class="codewrap"><div class="codelabel">作业原代码摘录<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code small"><code>apply(examsquiz, 2, mean, na.rm = TRUE)
+sapply(examsquiz, mean, na.rm = TRUE)
+lapply(examsquiz, mean, na.rm = TRUE)</code></pre></div></div>
+  </div>
+  <div class="twocol">
+    <div class="note rec"><div class="box-title">复习课录音强调</div><p>复习课指出：列表与向量的区别是各组件可放不同数据类型；合并列表用 c(L1, L2)；lapply 作用在列表上“按组件调用函数，返回列表”，sapply 同样按组件调用但“返回向量”，unlist 去掉列表属性展开为普通向量。</p></div>
+    <div class="note warn"><div class="box-title">易错点与考点</div><ul><li>c(L1, L2) 合并的是列表（结果是列表，组件数相加），不是把内部数值相加；c(list(x=1), list(y=2)) 保留标签 x、y。</li><li>lapply(L, mean) 返回 list(3, 3)，sapply(L, mean) 返回向量 c(3, 3)；需要保持列表结构时用 lapply，需要直接数值向量时用 sapply。</li><li>unlist() 展开时若组件类型不统一，会发生类型提升（如数值变字符）。</li></ul></div>
+  </div>
+</section>
+<section class="topic" id="s4">
+  <div class="topic-head"><span class="topic-tag">提纲一</span><h3>4. 数据框操作与条件变换</h3></div>
+  <div class="outline-line"><strong>提纲要求：</strong>data.frame()；新增一行/多行与一列/多列；ifelse()；筛选满足条件的行；median()；rownames()</div>
+  <div class="bookbox">
+    <div class="box-title">教材对应章节 · 《R语言编程艺术》（Norman Matloff 著；陈堰平、邱怡轩、潘岚锋、熊熹译，机械工业出版社，2013）</div>
+    <p class="bookref">第 1 章 1.4.5「数据框」（页 10–12）；第 2 章 2.8「筛选」（页 38–40）、2.9「向量化的 ifelse() 函数」（页 41）；第 5 章「数据框」5.1「创建数据框」与 5.1.1「访问数据框」（页 85–86）、5.2.1「提取子数据框」（页 87）、5.2.3「使用 rbind() 和 cbind() 等函数」（页 89）</p>
+    <div class="box-subtitle">书本相关知识要点</div>
+    <ol class="bookpoints"><li>数据框是各组件长度相等的列表，外观像矩阵但各列可以是不同模式（数值、字符、逻辑）。data.frame(name=..., score=...) 直接按列构造；书中提醒老版本 R 默认 stringsAsFactors=TRUE 会把字符列转为因子，建议显式设置 stringsAsFactors=FALSE（1.4.5、5.1，页 10、85）。</li><li>提取子数据框用 df[行条件, 列选择]；只取一列时 df[, j] 默认降维为向量，加 drop = FALSE 可保留一列的 data.frame；也可用 df$col、df[[&quot;col&quot;]]、subset(df, 条件)（5.1.1、5.2.1，页 85、87）。</li><li>新增行用 rbind(df, data.frame(...)) 或 rbind(df, list(...))，新增列可直接 df$newcol &lt;- 表达式，或用 cbind(df, 新列)；一次新增多列可用 df[, c(&quot;a&quot;,&quot;b&quot;)] &lt;- data.frame(...)，要求行数一致（5.2.3，页 89）。</li><li>ifelse(b, u, v) 是向量化的条件函数：b 为逻辑向量，逐分量判断，真取 u 对应元素、假取 v 对应元素；多档分类用嵌套 ifelse（2.9，页 41）。</li><li>median(x) 计算中位数（奇数个取中间值，偶数个取中间两数平均）；rownames(df) &lt;- c(...) 设置行名，rownames(df) 读取行名，行名重置可用 rownames(df) &lt;- NULL。</li></ol>
+  </div>
+  <div class="hwbox">
+    <div class="box-title">作业中的对应实例（R 文件）</div>
+    <div class="hwitem"><div class="hwmeta"><span class="hwfile">24105021021方婧瑜R.4.R · 第二部分第 1、4、5、7、12 题</span><span class="hwtopic">data.frame、增列、筛选行、median、rownames</span></div><div class="codewrap"><div class="codelabel">作业原代码摘录<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code small"><code>df1 &lt;- data.frame(Name = c(&quot;Alice&quot;, &quot;Bob&quot;, &quot;Charlie&quot;),
+                  Age = c(24L, 30L, 22L),Score = c(85, 92, 58))
+df1$Passed &lt;- df1$Score &gt;= 60
+df1[df1$Age &gt; 23, ]
+subset(df1, Age &gt; 23)
+median(df1$Age)
+rownames(df1) &lt;- c(&quot;S1&quot;, &quot;S2&quot;, &quot;S3&quot;)</code></pre></div></div><div class="hwitem"><div class="hwmeta"><span class="hwfile">24105021021方婧瑜R.4.R · 第二部分第 23 题、29.3 节</span><span class="hwtopic">ifelse() 增列与 rbind 增行 / 删列</span></div><div class="codewrap"><div class="codelabel">作业原代码摘录<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code small"><code>mtcars$Efficient &lt;- ifelse(mtcars$mpg &gt; 20, &quot;Yes&quot;, &quot;No&quot;)
+attenu$log_accel &lt;- log(attenu$accel)
+attenu$log_accel &lt;- NULL
+attenu_newrow &lt;- rbind(attenu, attenu[1, ])
+attenu_delrow &lt;- attenu[-1, ]</code></pre></div></div><div class="hwitem"><div class="hwmeta"><span class="hwfile">24105021021方婧瑜8(1).R · 第 12、14 题</span><span class="hwtopic">ifelse() 向量化与嵌套</span></div><div class="codewrap"><div class="codelabel">作业原代码摘录<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code small"><code>x &lt;- c(2, 7, 4, 9)
+ifelse(x &gt; 5, &quot;大&quot;, &quot;小&quot;)
+num &lt;- c(15, 3, 22)
+ifelse(num &lt; 10, &quot;A&quot;, ifelse(num &lt;= 20, &quot;B&quot;, &quot;C&quot;))</code></pre></div></div><div class="hwitem"><div class="hwmeta"><span class="hwfile">24105021021方婧瑜13.R · 第 12、20 题</span><span class="hwtopic">条件筛选行并写出、查看末尾行</span></div><div class="codewrap"><div class="codelabel">作业原代码摘录<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code small"><code>high &lt;- score[score$score &gt; 80, ]
+write.csv(high, &quot;high.csv&quot;, row.names = FALSE)
+tail(data20, 3)</code></pre></div></div><div class="hwitem"><div class="hwmeta"><span class="hwfile">24105021021方婧瑜15.R · 第 32 题</span><span class="hwtopic">以姓名作为行名构建成绩数据框</span></div><div class="codewrap"><div class="codelabel">作业原代码摘录<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code small"><code>rownames(score)=score[,1]
+score=score[,-1]</code></pre></div></div>
+  </div>
+  <div class="twocol">
+    <div class="note rec"><div class="box-title">复习课录音强调</div><p>录音覆盖范围至本模块 4.4 第 2 题（4.5–4.7 以教材与解答 PPT 为准）：data.frame 构造两列数据框；rbind 增一行/两行（新增数据框列名需与原数据框一致）；df$pass &lt;- df$score &gt;= 60 通过逻辑判断直接生成 TRUE/FALSE 新列；df[, c(&quot;rank&quot;,&quot;level&quot;)] &lt;- data.frame(...) 一次增两列；ifelse 单条件与两层嵌套实现“很好/及格/不及格”。4.5 筛选行、4.6 median、4.7 rownames 详见教材 5.2.1、2.9 与解答 PPT。</p></div>
+    <div class="note warn"><div class="box-title">易错点与考点</div><ul><li>df1[df1$name != &quot;A&quot;, ] 的输出行号保持原始行号 2、3，不会重新从 1 编号；若要重置需 rownames(...) &lt;- NULL。</li><li>ifelse 三档嵌套时先判断最高档（&gt;=90），再在 else 分支判断次高档（&gt;=60），否则条件会被高隶属区间“截胡”。</li><li>rbind 新增多行时，新数据框各列长度必须一致（如 name=c(&quot;E&quot;,&quot;F&quot;) 与 score=c(95,66) 都为 2）。</li></ul></div>
+  </div>
+</section>
+<section class="topic" id="s5">
+  <div class="topic-head"><span class="topic-tag">提纲一</span><h3>5. 因子、分组汇总与水平控制</h3></div>
+  <div class="outline-line"><strong>提纲要求：</strong>factor()（levels）；as.factor()；as.character()；tapply()；sum()；gl()（labels）</div>
+  <div class="bookbox">
+    <div class="box-title">教材对应章节 · 《R语言编程艺术》（Norman Matloff 著；陈堰平、邱怡轩、潘岚锋、熊熹译，机械工业出版社，2013）</div>
+    <p class="bookref">第 6 章「因子和表」6.1「因子与水平」（页 102–103）、6.2.1「tapply 函数」（页 103–104）、6.4「其他与因子和表有关的函数」（页 114–115）；第 2 章 2.4.1「向量运算和逻辑运算」（页 26–27）；第 5 章 5.4「应用于数据框的函数」（页 95）</p>
+    <div class="box-subtitle">书本相关知识要点</div>
+    <ol class="bookpoints"><li>因子设计思想来源于统计学中的名义/分类变量。factor(x) 在向量基础上附加“水平”(levels) 信息，内部以水平编号存储：str(xf) 显示 Factor w/ 3 levels，unclass(xf) 显示编码 1 2 3 2（6.1，页 102）。</li><li>levels 参数用于指定全部允许的水平及其顺序，可预先加入数据中尚未出现的水平；向因子赋未声明的取值会产生警告并生成 NA（6.1，页 103）。</li><li>as.factor(x) 把字符或数值向量转为因子，水平按排序后唯一值自动生成；as.character(f) 把因子还原为字符向量。注意不能直接 as.numeric(f) 取原数值，正确做法是 as.numeric(as.character(f))（6.1、作业 6.R 第 24 题）。</li><li>tapply(x, f, g) 按因子 f 的分组对向量 x 依次调用函数 g：书中解释为计算 mean(u[x])、mean(u[y])…并返回以水平名为元素名的向量；多个因子时用 list(f1, f2) 交叉分组（6.2.1，页 103–104）。</li><li>sum() 对向量求和，逻辑向量中 TRUE 计 1、FALSE 计 0；gl(n, k, labels) 生成 n 个水平、每个水平重复 k 次的因子，labels 指定水平标签，常用于实验设计中的分组编码。</li></ol>
+  </div>
+  <div class="hwbox">
+    <div class="box-title">作业中的对应实例（R 文件）</div>
+    <div class="hwitem"><div class="hwmeta"><span class="hwfile">24105021021方婧瑜6.R · 第 1–9、28 题</span><span class="hwtopic">factor(levels)、levels()、as.character()、sort()、table()</span></div><div class="codewrap"><div class="codelabel">作业原代码摘录<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code small"><code>(f1=factor(c(&quot;apple&quot;,&quot;banana&quot;,&quot;apple&quot;,&quot;orange&quot;,&quot;banana&quot;)))
+levels(f1)
+as.character(f1)
+(f2=factor(c(1,2,3,1,2,3,4),levels=c(1,2,3,4,5)))
+as.numeric(f2)
+gl(n=2,k=3,labels=c(&quot;A&quot;,&quot;B&quot;))
+(f3=factor(c(&quot;low&quot;,&quot;medium&quot;,&quot;high&quot;,&quot;medium&quot;,&quot;low&quot;),
+           levels=c(&quot;low&quot;,&quot;medium&quot;,&quot;high&quot;)))
+sort(f3)
+table(f1)
+(f28=factor(c(1,2,3,2,1),levels=c(1,2,3),
+            labels=c(&quot;low&quot;,&quot;mid&quot;,&quot;high&quot;)))</code></pre></div></div><div class="hwitem"><div class="hwmeta"><span class="hwfile">24105021021方婧瑜6.R · 第 18、24、29、31 题</span><span class="hwtopic">tapply() 分组求和、因子转回数值、split()、by()</span></div><div class="codewrap"><div class="codelabel">作业原代码摘录<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code small"><code>(v1=c(10,20,30,40,50))
+tapply(v1,f1,sum)
+(f24=factor(c(5,10,15)))
+as.numeric(as.character(f24))
+split(v1,f1)
+tapply(warpbreaks$breaks,list(warpbreaks$wool,warpbreaks$tension),median)</code></pre></div></div><div class="hwitem"><div class="hwmeta"><span class="hwfile">24105021021方婧瑜7.R · 第 7、11–15、19、20 题</span><span class="hwtopic">aggregate 分组均值与 cut() 分组</span></div><div class="codewrap"><div class="codelabel">作业原代码摘录<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code small"><code>aggregate(df$score,list(gender=df$gender),mean)
+cut(x,breaks=c(0,5,10),labels=c(&quot;低&quot;,&quot;高&quot;))
+df$score_group=cut(df$score,breaks=c(0,80,90,100))
+aggregate(mtcars$mpg,list(cyl=mtcars$cyl,vs=mtcars$vs),median)</code></pre></div></div><div class="hwitem"><div class="hwmeta"><span class="hwfile">24105021021方婧瑜1(1).R · 第 24 题</span><span class="hwtopic">factor(labels) 用于 ggplot 分类着色</span></div><div class="codewrap"><div class="codelabel">作业原代码摘录<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code small"><code>UCR$group &lt;- factor(UCR$group, labels = c(&quot;正常&quot;, &quot;患病&quot;))
+p &lt;- ggplot(UCR, aes(x = age, y = ucr, color = group)) + geom_point(size = 3)</code></pre></div></div><div class="hwitem"><div class="hwmeta"><span class="hwfile">24105021021方婧瑜9.R · 第 1、22 题</span><span class="hwtopic">factorial() / prod() 与 sum() 求和</span></div><div class="codewrap"><div class="codelabel">作业原代码摘录<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code small"><code>factorial(7)
+prod(1:7)
+sum((-7)^k/factorial(k))</code></pre></div></div>
+  </div>
+  <div class="twocol">
+    <div class="note rec"><div class="box-title">复习课录音强调</div><p>复习课录音转写止于 4.4 第 2 题，未包含第 5 大题；本模块依据教材第 6 章与解答 PPT 整理：factor 的 levels 决定水平顺序，as.factor 默认按唯一值排序生成水平，tapply 按 group 分组求均值/和，gl 用 n、k、labels 直接生成因子分组。</p></div>
+    <div class="note warn"><div class="box-title">易错点与考点</div><ul><li>factor(c(&quot;B&quot;,&quot;A&quot;,&quot;C&quot;), levels=c(&quot;A&quot;,&quot;B&quot;,&quot;C&quot;)) 打印结果仍为 B A C，但 Levels 顺序是 A B C；sort() 或 tapply() 的结果按水平顺序而非首次出现顺序排列。</li><li>as.factor(c(1,2,1)) 的水平是 &quot;1&quot; &quot;2&quot;（字符形式）；直接 as.numeric(因子) 得到的是水平编号 1 2 1，而非原始数值。</li><li>tapply(score, group, mean) 中 group 会被转成因子；不同 R 版本/区域设置下中文水平的排序可能不同（如“一班 二班”或“二班 一班”），为保证顺序应显式 factor(group, levels=c(&quot;一班&quot;,&quot;二班&quot;))。</li></ul></div>
+  </div>
+</section>
+
+<h2 class="part-title" id="part2">第二部分　复习题全部标准答案与解释</h2>
+<p class="part-desc">覆盖复习提纲第二部分 1.1–5.6 共 28 个小节、56 道题。代码与运行结果均在本机 R 4.5.3 逐条执行核对，并与《2026《R》复习题解答.pptx》截图一致。</p>
+<div id="answers">
+
+<section class="topic answer-group" id="q1">
+  <div class="topic-head"><span class="topic-tag">复习题</span><h3>1. c()、rep()、seq()、sort()、length()</h3></div>
+  
+<div class="subsection" id="sub-1.1">
+  <h4>1.1 c() 函数</h4>
+  
+<div class="qcard" data-key="1.1-1" data-text="1.1-1 用 c() 创建向量，包含元素 2, 5, 8, 11, 14 c(2, 5, 8, 11, 14) c 是 concatenate（连接）的缩写，把多个标量合并为一个数值向量。R 中标量即一元向量，故 c() 是创建向量最基本的方式（教材 1.4.1，页 8）。">
+  <div class="qhead"><span class="qnum">1.1-1</span><span class="qtext">用 c() 创建向量，包含元素 2, 5, 8, 11, 14</span></div>
+  <div class="qbody">
+    <div class="codewrap"><div class="codelabel">标准答案<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code"><code>c(2, 5, 8, 11, 14)</code></pre></div>
+    <div class="outwrap"><div class="outlabel">R 运行结果（R 4.5.3 实测 / 与解答 PPT 核对）</div><pre class="output"><code>[1]  2  5  8 11 14</code></pre></div>
+    <div class="explain"><span class="explain-tag">解释</span><p>c 是 concatenate（连接）的缩写，把多个标量合并为一个数值向量。R 中标量即一元向量，故 c() 是创建向量最基本的方式（教材 1.4.1，页 8）。</p></div>
+  </div>
+</div>
+<div class="qcard" data-key="1.1-2" data-text="1.1-2 用 c() 拼接两个向量 c(1,2,3) 和 c(10,20) c(c(1,2,3), c(10,20)) c() 也可把已有向量首尾相接，结果长度等于各向量长度之和 3+2=5，元素依次为 1 2 3 10 20；嵌套的 c() 先生成两个子向量，外层 c() 再拼接。">
+  <div class="qhead"><span class="qnum">1.1-2</span><span class="qtext">用 c() 拼接两个向量 c(1,2,3) 和 c(10,20)</span></div>
+  <div class="qbody">
+    <div class="codewrap"><div class="codelabel">标准答案<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code"><code>c(c(1,2,3), c(10,20))</code></pre></div>
+    <div class="outwrap"><div class="outlabel">R 运行结果（R 4.5.3 实测 / 与解答 PPT 核对）</div><pre class="output"><code>[1]  1  2  3 10 20</code></pre></div>
+    <div class="explain"><span class="explain-tag">解释</span><p>c() 也可把已有向量首尾相接，结果长度等于各向量长度之和 3+2=5，元素依次为 1 2 3 10 20；嵌套的 c() 先生成两个子向量，外层 c() 再拼接。</p></div>
+  </div>
+</div>
+</div>
+<div class="subsection" id="sub-1.2">
+  <h4>1.2 rep()，times / each</h4>
+  
+<div class="qcard" data-key="1.2-1" data-text="1.2-1 使用 rep，把向量 c(1,2) 整体重复 3 次（times） rep(c(1,2), times = 3) times 指定整个向量作为一个块重复的次数：c(1,2) 重复 3 次得 1 2 1 2 1 2，长度 2×3=6（教材 2.4.5，页 29）。">
+  <div class="qhead"><span class="qnum">1.2-1</span><span class="qtext">使用 rep，把向量 c(1,2) 整体重复 3 次（times）</span></div>
+  <div class="qbody">
+    <div class="codewrap"><div class="codelabel">标准答案<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code"><code>rep(c(1,2), times = 3)</code></pre></div>
+    <div class="outwrap"><div class="outlabel">R 运行结果（R 4.5.3 实测 / 与解答 PPT 核对）</div><pre class="output"><code>[1] 1 2 1 2 1 2</code></pre></div>
+    <div class="explain"><span class="explain-tag">解释</span><p>times 指定整个向量作为一个块重复的次数：c(1,2) 重复 3 次得 1 2 1 2 1 2，长度 2×3=6（教材 2.4.5，页 29）。</p></div>
+  </div>
+</div>
+<div class="qcard" data-key="1.2-2" data-text="1.2-2 使用 rep，向量 c(1,2) 每个元素各自重复 3 次（each） rep(c(1,2), each = 3) each 指定每个分量各自连续重复的次数：1 重复 3 次、2 重复 3 次，得 1 1 1 2 2 2。times 与 each 的区别是本节最高频考点（教材 2.4.5，页 30；录音亦重点强调）。">
+  <div class="qhead"><span class="qnum">1.2-2</span><span class="qtext">使用 rep，向量 c(1,2) 每个元素各自重复 3 次（each）</span></div>
+  <div class="qbody">
+    <div class="codewrap"><div class="codelabel">标准答案<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code"><code>rep(c(1,2), each = 3)</code></pre></div>
+    <div class="outwrap"><div class="outlabel">R 运行结果（R 4.5.3 实测 / 与解答 PPT 核对）</div><pre class="output"><code>[1] 1 1 1 2 2 2</code></pre></div>
+    <div class="explain"><span class="explain-tag">解释</span><p>each 指定每个分量各自连续重复的次数：1 重复 3 次、2 重复 3 次，得 1 1 1 2 2 2。times 与 each 的区别是本节最高频考点（教材 2.4.5，页 30；录音亦重点强调）。</p></div>
+  </div>
+</div>
+</div>
+<div class="subsection" id="sub-1.3">
+  <h4>1.3 seq()，from, to, by, length.out</h4>
+  
+<div class="qcard" data-key="1.3-1" data-text="1.3-1 生成从 2 到 10，步长为 2 的序列 seq(from = 2, to = 10, by = 2) by 指定相邻两项的步长，从 2 递增 2 直至不超过 10，得到 2 4 6 8 10 五个偶数（教材 2.4.4，页 28）。">
+  <div class="qhead"><span class="qnum">1.3-1</span><span class="qtext">生成从 2 到 10，步长为 2 的序列</span></div>
+  <div class="qbody">
+    <div class="codewrap"><div class="codelabel">标准答案<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code"><code>seq(from = 2, to = 10, by = 2)</code></pre></div>
+    <div class="outwrap"><div class="outlabel">R 运行结果（R 4.5.3 实测 / 与解答 PPT 核对）</div><pre class="output"><code>[1]  2  4  6  8 10</code></pre></div>
+    <div class="explain"><span class="explain-tag">解释</span><p>by 指定相邻两项的步长，从 2 递增 2 直至不超过 10，得到 2 4 6 8 10 五个偶数（教材 2.4.4，页 28）。</p></div>
+  </div>
+</div>
+<div class="qcard" data-key="1.3-2" data-text="1.3-2 生成从 1 到 10，一共 5 个等距数字 seq(from = 1, to = 10, length.out = 5) length.out 指定总分量个数，R 自动计算等距步长 (10-1)/(5-1)=3.25，故结果为 1.00 3.25 5.50 7.75 10.00，而非整数序列（教材 2.4.4，页 29）。">
+  <div class="qhead"><span class="qnum">1.3-2</span><span class="qtext">生成从 1 到 10，一共 5 个等距数字</span></div>
+  <div class="qbody">
+    <div class="codewrap"><div class="codelabel">标准答案<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code"><code>seq(from = 1, to = 10, length.out = 5)</code></pre></div>
+    <div class="outwrap"><div class="outlabel">R 运行结果（R 4.5.3 实测 / 与解答 PPT 核对）</div><pre class="output"><code>[1]  1.00  3.25  5.50  7.75 10.00</code></pre></div>
+    <div class="explain"><span class="explain-tag">解释</span><p>length.out 指定总分量个数，R 自动计算等距步长 (10-1)/(5-1)=3.25，故结果为 1.00 3.25 5.50 7.75 10.00，而非整数序列（教材 2.4.4，页 29）。</p></div>
+  </div>
+</div>
+</div>
+<div class="subsection" id="sub-1.4">
+  <h4>1.4 sort()，decreasing</h4>
+  
+<div class="qcard" data-key="1.4-1" data-text="1.4-1 向量 c(5,2,9,1) 升序排序 sort(c(5,2,9,1)) sort() 默认 decreasing = FALSE，即升序排列得 1 2 5 9；sort() 只返回排序结果，不会修改原向量（教材 8.3，页 165）。">
+  <div class="qhead"><span class="qnum">1.4-1</span><span class="qtext">向量 c(5,2,9,1) 升序排序</span></div>
+  <div class="qbody">
+    <div class="codewrap"><div class="codelabel">标准答案<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code"><code>sort(c(5,2,9,1))</code></pre></div>
+    <div class="outwrap"><div class="outlabel">R 运行结果（R 4.5.3 实测 / 与解答 PPT 核对）</div><pre class="output"><code>[1] 1 2 5 9</code></pre></div>
+    <div class="explain"><span class="explain-tag">解释</span><p>sort() 默认 decreasing = FALSE，即升序排列得 1 2 5 9；sort() 只返回排序结果，不会修改原向量（教材 8.3，页 165）。</p></div>
+  </div>
+</div>
+<div class="qcard" data-key="1.4-2" data-text="1.4-2 向量 c(5,2,9,1) 降序排序 sort(c(5,2,9,1), decreasing = TRUE) decreasing = TRUE 指定降序，从大到小得 9 5 2 1；若需要“排序后的下标”而非数值，应使用 order()。">
+  <div class="qhead"><span class="qnum">1.4-2</span><span class="qtext">向量 c(5,2,9,1) 降序排序</span></div>
+  <div class="qbody">
+    <div class="codewrap"><div class="codelabel">标准答案<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code"><code>sort(c(5,2,9,1), decreasing = TRUE)</code></pre></div>
+    <div class="outwrap"><div class="outlabel">R 运行结果（R 4.5.3 实测 / 与解答 PPT 核对）</div><pre class="output"><code>[1] 9 5 2 1</code></pre></div>
+    <div class="explain"><span class="explain-tag">解释</span><p>decreasing = TRUE 指定降序，从大到小得 9 5 2 1；若需要“排序后的下标”而非数值，应使用 order()。</p></div>
+  </div>
+</div>
+</div>
+<div class="subsection" id="sub-1.5">
+  <h4>1.5 length()</h4>
+  
+<div class="qcard" data-key="1.5-1" data-text="1.5-1 求向量 c(3,1,4,1,5) 的长度 length(c(3,1,4,1,5)) length() 统计向量中分量的个数，共 5 个元素（其中 1 出现两次仍各计一个分量）（教材 2.1.2，页 23）。">
+  <div class="qhead"><span class="qnum">1.5-1</span><span class="qtext">求向量 c(3,1,4,1,5) 的长度</span></div>
+  <div class="qbody">
+    <div class="codewrap"><div class="codelabel">标准答案<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code"><code>length(c(3,1,4,1,5))</code></pre></div>
+    <div class="outwrap"><div class="outlabel">R 运行结果（R 4.5.3 实测 / 与解答 PPT 核对）</div><pre class="output"><code>[1] 5</code></pre></div>
+    <div class="explain"><span class="explain-tag">解释</span><p>length() 统计向量中分量的个数，共 5 个元素（其中 1 出现两次仍各计一个分量）（教材 2.1.2，页 23）。</p></div>
+  </div>
+</div>
+<div class="qcard" data-key="1.5-2" data-text="1.5-2 先生成 seq(1,10,by=2)，再输出它的长度 s &lt;- seq(1,10,by=2)
+length(s) seq(1,10,by=2) 生成奇数序列 1 3 5 7 9，共 5 个分量，故长度为 5。先赋值再求长度是编写循环时的常见写法。">
+  <div class="qhead"><span class="qnum">1.5-2</span><span class="qtext">先生成 seq(1,10,by=2)，再输出它的长度</span></div>
+  <div class="qbody">
+    <div class="codewrap"><div class="codelabel">标准答案<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code"><code>s &lt;- seq(1,10,by=2)
+length(s)</code></pre></div>
+    <div class="outwrap"><div class="outlabel">R 运行结果（R 4.5.3 实测 / 与解答 PPT 核对）</div><pre class="output"><code>[1] 5</code></pre></div>
+    <div class="explain"><span class="explain-tag">解释</span><p>seq(1,10,by=2) 生成奇数序列 1 3 5 7 9，共 5 个分量，故长度为 5。先赋值再求长度是编写循环时的常见写法。</p></div>
+  </div>
+</div>
+</div>
+</section>
+<section class="topic answer-group" id="q2">
+  <div class="topic-head"><span class="topic-tag">复习题</span><h3>2. matrix、dim、矩阵提取、rbind</h3></div>
+  
+<div class="subsection" id="sub-2.1">
+  <h4>2.1 matrix()：nrow, ncol, byrow</h4>
+  
+<div class="qcard" data-key="2.1-1" data-text="2.1-1 把 1:6 构造为 2 行 3 列矩阵，按列填充（默认） matrix(1:6, nrow = 2, ncol = 3) matrix() 默认 byrow = FALSE，数据按列依次填入：第 1 列 1、2，第 2 列 3、4，第 3 列 5、6，因此第 1 行为 1 3 5，第 2 行为 2 4 6（教材 3.1，页 49）。">
+  <div class="qhead"><span class="qnum">2.1-1</span><span class="qtext">把 1:6 构造为 2 行 3 列矩阵，按列填充（默认）</span></div>
+  <div class="qbody">
+    <div class="codewrap"><div class="codelabel">标准答案<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code"><code>matrix(1:6, nrow = 2, ncol = 3)</code></pre></div>
+    <div class="outwrap"><div class="outlabel">R 运行结果（R 4.5.3 实测 / 与解答 PPT 核对）</div><pre class="output"><code>     [,1] [,2] [,3]
+[1,]    1    3    5
+[2,]    2    4    6</code></pre></div>
+    <div class="explain"><span class="explain-tag">解释</span><p>matrix() 默认 byrow = FALSE，数据按列依次填入：第 1 列 1、2，第 2 列 3、4，第 3 列 5、6，因此第 1 行为 1 3 5，第 2 行为 2 4 6（教材 3.1，页 49）。</p></div>
+  </div>
+</div>
+<div class="qcard" data-key="2.1-2" data-text="2.1-2 把 1:6 构造为 2 行 3 列矩阵，按行填充（byrow=TRUE） matrix(1:6, nrow = 2, ncol = 3, byrow = TRUE) byrow = TRUE 改变的是数据填入顺序：先填满第 1 行 1 2 3，再填第 2 行 4 5 6；矩阵在内存中依然按列存储（教材 3.1，页 50）。">
+  <div class="qhead"><span class="qnum">2.1-2</span><span class="qtext">把 1:6 构造为 2 行 3 列矩阵，按行填充（byrow=TRUE）</span></div>
+  <div class="qbody">
+    <div class="codewrap"><div class="codelabel">标准答案<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code"><code>matrix(1:6, nrow = 2, ncol = 3, byrow = TRUE)</code></pre></div>
+    <div class="outwrap"><div class="outlabel">R 运行结果（R 4.5.3 实测 / 与解答 PPT 核对）</div><pre class="output"><code>     [,1] [,2] [,3]
+[1,]    1    2    3
+[2,]    4    5    6</code></pre></div>
+    <div class="explain"><span class="explain-tag">解释</span><p>byrow = TRUE 改变的是数据填入顺序：先填满第 1 行 1 2 3，再填第 2 行 4 5 6；矩阵在内存中依然按列存储（教材 3.1，页 50）。</p></div>
+  </div>
+</div>
+</div>
+<div class="subsection" id="sub-2.2">
+  <h4>2.2 dim() 向量转矩阵</h4>
+  
+<div class="qcard" data-key="2.2-1" data-text="2.2-1 向量 c(1,2,3,4) 设置 dim 为 c(2,2)，转为矩阵 v &lt;- c(1,2,3,4)
+dim(v) &lt;- c(2,2)
+v 为向量赋予 dim 属性即变为矩阵，仍按列填充：1、2 入第 1 列，3、4 入第 2 列，得 [1,]=1 3、[2,]=2 4（教材 3.5，页 65–66）。">
+  <div class="qhead"><span class="qnum">2.2-1</span><span class="qtext">向量 c(1,2,3,4) 设置 dim 为 c(2,2)，转为矩阵</span></div>
+  <div class="qbody">
+    <div class="codewrap"><div class="codelabel">标准答案<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code"><code>v &lt;- c(1,2,3,4)
+dim(v) &lt;- c(2,2)
+v</code></pre></div>
+    <div class="outwrap"><div class="outlabel">R 运行结果（R 4.5.3 实测 / 与解答 PPT 核对）</div><pre class="output"><code>     [,1] [,2]
+[1,]    1    3
+[2,]    2    4</code></pre></div>
+    <div class="explain"><span class="explain-tag">解释</span><p>为向量赋予 dim 属性即变为矩阵，仍按列填充：1、2 入第 1 列，3、4 入第 2 列，得 [1,]=1 3、[2,]=2 4（教材 3.5，页 65–66）。</p></div>
+  </div>
+</div>
+<div class="qcard" data-key="2.2-2" data-text="2.2-2 向量 1:9 设置 dim 为 c(3,3)，转为矩阵 v &lt;- 1:9
+dim(v) &lt;- c(3,3)
+v 9 个元素按列填入 3×3 矩阵：第一列 1 2 3，第二列 4 5 6，第三列 7 8 9，行视图为 1 4 7 / 2 5 8 / 3 6 9。">
+  <div class="qhead"><span class="qnum">2.2-2</span><span class="qtext">向量 1:9 设置 dim 为 c(3,3)，转为矩阵</span></div>
+  <div class="qbody">
+    <div class="codewrap"><div class="codelabel">标准答案<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code"><code>v &lt;- 1:9
+dim(v) &lt;- c(3,3)
+v</code></pre></div>
+    <div class="outwrap"><div class="outlabel">R 运行结果（R 4.5.3 实测 / 与解答 PPT 核对）</div><pre class="output"><code>     [,1] [,2] [,3]
+[1,]    1    4    7
+[2,]    2    5    8
+[3,]    3    6    9</code></pre></div>
+    <div class="explain"><span class="explain-tag">解释</span><p>9 个元素按列填入 3×3 矩阵：第一列 1 2 3，第二列 4 5 6，第三列 7 8 9，行视图为 1 4 7 / 2 5 8 / 3 6 9。</p></div>
+  </div>
+</div>
+</div>
+<div class="subsection" id="sub-2.3">
+  <h4>2.3 提取一行：向量形式 / 子矩阵形式</h4>
+  
+<div class="qcard" data-key="2.3-1" data-text="2.3-1 矩阵 m=matrix(1:6,2,3)，提取第 1 行，结果为向量 m &lt;- matrix(1:6, 2, 3)
+m[1, ] m[1, ] 中行下标为 1、列下标省略表示取全部列。只取一行时 R 自动降维，去掉 dim 属性，返回长度为 3 的向量 1 3 5（教材 3.6，页 66–67）。">
+  <div class="qhead"><span class="qnum">2.3-1</span><span class="qtext">矩阵 m=matrix(1:6,2,3)，提取第 1 行，结果为向量</span></div>
+  <div class="qbody">
+    <div class="codewrap"><div class="codelabel">标准答案<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code"><code>m &lt;- matrix(1:6, 2, 3)
+m[1, ]</code></pre></div>
+    <div class="outwrap"><div class="outlabel">R 运行结果（R 4.5.3 实测 / 与解答 PPT 核对）</div><pre class="output"><code>[1] 1 3 5</code></pre></div>
+    <div class="explain"><span class="explain-tag">解释</span><p>m[1, ] 中行下标为 1、列下标省略表示取全部列。只取一行时 R 自动降维，去掉 dim 属性，返回长度为 3 的向量 1 3 5（教材 3.6，页 66–67）。</p></div>
+  </div>
+</div>
+<div class="qcard" data-key="2.3-2" data-text="2.3-2 同一个矩阵 m，提取第 1 行，保留为子矩阵（drop=FALSE） m[1, , drop = FALSE] drop = FALSE 禁止自动降维，保留 dim = c(1,3)，结果是一个 1 行 3 列的子矩阵，打印时带有 [1,] 与 [,1][,2][,3] 的行列标记（教材 3.6，页 67）。">
+  <div class="qhead"><span class="qnum">2.3-2</span><span class="qtext">同一个矩阵 m，提取第 1 行，保留为子矩阵（drop=FALSE）</span></div>
+  <div class="qbody">
+    <div class="codewrap"><div class="codelabel">标准答案<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code"><code>m[1, , drop = FALSE]</code></pre></div>
+    <div class="outwrap"><div class="outlabel">R 运行结果（R 4.5.3 实测 / 与解答 PPT 核对）</div><pre class="output"><code>     [,1] [,2] [,3]
+[1,]    1    3    5</code></pre></div>
+    <div class="explain"><span class="explain-tag">解释</span><p>drop = FALSE 禁止自动降维，保留 dim = c(1,3)，结果是一个 1 行 3 列的子矩阵，打印时带有 [1,] 与 [,1][,2][,3] 的行列标记（教材 3.6，页 67）。</p></div>
+  </div>
+</div>
+</div>
+<div class="subsection" id="sub-2.4">
+  <h4>2.4 提取一列：向量形式 / 子矩阵形式</h4>
+  
+<div class="qcard" data-key="2.4-1" data-text="2.4-1 矩阵 m=matrix(1:6,2,3)，提取第 2 列，结果为向量 m[, 2] m[, 2] 行下标省略表示取全部行，列下标为 2；取单列同样自动降维为向量 3 4，不含行列属性（教材 3.2.2，页 51）。">
+  <div class="qhead"><span class="qnum">2.4-1</span><span class="qtext">矩阵 m=matrix(1:6,2,3)，提取第 2 列，结果为向量</span></div>
+  <div class="qbody">
+    <div class="codewrap"><div class="codelabel">标准答案<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code"><code>m[, 2]</code></pre></div>
+    <div class="outwrap"><div class="outlabel">R 运行结果（R 4.5.3 实测 / 与解答 PPT 核对）</div><pre class="output"><code>[1] 3 4</code></pre></div>
+    <div class="explain"><span class="explain-tag">解释</span><p>m[, 2] 行下标省略表示取全部行，列下标为 2；取单列同样自动降维为向量 3 4，不含行列属性（教材 3.2.2，页 51）。</p></div>
+  </div>
+</div>
+<div class="qcard" data-key="2.4-2" data-text="2.4-2 同一个矩阵 m，提取第 2 列，保留子矩阵（drop=FALSE） m[, 2, drop = FALSE] 加 drop = FALSE 后结果为 2×1 的子矩阵（dim = c(2,1)），所以输出中只显示 [,1] 一列：3、4。列标题 [,1] 是子矩阵内的列序号，不是原矩阵的列号。">
+  <div class="qhead"><span class="qnum">2.4-2</span><span class="qtext">同一个矩阵 m，提取第 2 列，保留子矩阵（drop=FALSE）</span></div>
+  <div class="qbody">
+    <div class="codewrap"><div class="codelabel">标准答案<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code"><code>m[, 2, drop = FALSE]</code></pre></div>
+    <div class="outwrap"><div class="outlabel">R 运行结果（R 4.5.3 实测 / 与解答 PPT 核对）</div><pre class="output"><code>     [,1]
+[1,]    3
+[2,]    4</code></pre></div>
+    <div class="explain"><span class="explain-tag">解释</span><p>加 drop = FALSE 后结果为 2×1 的子矩阵（dim = c(2,1)），所以输出中只显示 [,1] 一列：3、4。列标题 [,1] 是子矩阵内的列序号，不是原矩阵的列号。</p></div>
+  </div>
+</div>
+</div>
+<div class="subsection" id="sub-2.5">
+  <h4>2.5 rbind()</h4>
+  
+<div class="qcard" data-key="2.5-1" data-text="2.5-1 两个向量 c(1,2,3)、c(4,5,6)，按行合并成矩阵 rbind(c(1,2,3), c(4,5,6)) rbind 按行绑定，每个向量成为矩阵的一行，要求各向量长度相同；结果 2 行 3 列（教材 1.4.3，页 10）。">
+  <div class="qhead"><span class="qnum">2.5-1</span><span class="qtext">两个向量 c(1,2,3)、c(4,5,6)，按行合并成矩阵</span></div>
+  <div class="qbody">
+    <div class="codewrap"><div class="codelabel">标准答案<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code"><code>rbind(c(1,2,3), c(4,5,6))</code></pre></div>
+    <div class="outwrap"><div class="outlabel">R 运行结果（R 4.5.3 实测 / 与解答 PPT 核对）</div><pre class="output"><code>     [,1] [,2] [,3]
+[1,]    1    2    3
+[2,]    4    5    6</code></pre></div>
+    <div class="explain"><span class="explain-tag">解释</span><p>rbind 按行绑定，每个向量成为矩阵的一行，要求各向量长度相同；结果 2 行 3 列（教材 1.4.3，页 10）。</p></div>
+  </div>
+</div>
+<div class="qcard" data-key="2.5-2" data-text="2.5-2 已有矩阵 m1=matrix(1:3,nrow=1)，新增一行 c(7,8,9) m1 &lt;- matrix(1:3, nrow = 1)
+rbind(m1, c(7,8,9)) 矩阵本身维度固定，所谓“新增一行”是用 rbind 构造一个更大的新矩阵再赋值；新行向量分量数必须等于原矩阵列数 3（教材 3.4，页 61；5.2.3，页 89）。">
+  <div class="qhead"><span class="qnum">2.5-2</span><span class="qtext">已有矩阵 m1=matrix(1:3,nrow=1)，新增一行 c(7,8,9)</span></div>
+  <div class="qbody">
+    <div class="codewrap"><div class="codelabel">标准答案<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code"><code>m1 &lt;- matrix(1:3, nrow = 1)
+rbind(m1, c(7,8,9))</code></pre></div>
+    <div class="outwrap"><div class="outlabel">R 运行结果（R 4.5.3 实测 / 与解答 PPT 核对）</div><pre class="output"><code>     [,1] [,2] [,3]
+[1,]    1    2    3
+[2,]    7    8    9</code></pre></div>
+    <div class="explain"><span class="explain-tag">解释</span><p>矩阵本身维度固定，所谓“新增一行”是用 rbind 构造一个更大的新矩阵再赋值；新行向量分量数必须等于原矩阵列数 3（教材 3.4，页 61；5.2.3，页 89）。</p></div>
+  </div>
+</div>
+</div>
+</section>
+<section class="topic answer-group" id="q3">
+  <div class="topic-head"><span class="topic-tag">复习题</span><h3>3. list、合并列表、lapply、sapply、unlist</h3></div>
+  
+<div class="subsection" id="sub-3.1">
+  <h4>3.1 list()</h4>
+  
+<div class="qcard" data-key="3.1-1" data-text="3.1-1 创建列表，包含数字向量 c(1,2) 和字符串 &quot;a&quot; list(num = c(1,2), ch = &quot;a&quot;) list() 各组件可以是不同类型（数值向量与字符标量），组件名 num、ch 称为标签（tags）；打印时以 $ 标签形式逐块显示（教材 4.1，页 71–72）。">
+  <div class="qhead"><span class="qnum">3.1-1</span><span class="qtext">创建列表，包含数字向量 c(1,2) 和字符串 &quot;a&quot;</span></div>
+  <div class="qbody">
+    <div class="codewrap"><div class="codelabel">标准答案<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code"><code>list(num = c(1,2), ch = &quot;a&quot;)</code></pre></div>
+    <div class="outwrap"><div class="outlabel">R 运行结果（R 4.5.3 实测 / 与解答 PPT 核对）</div><pre class="output"><code>$num
+[1] 1 2
+
+$ch
+[1] &quot;a&quot;</code></pre></div>
+    <div class="explain"><span class="explain-tag">解释</span><p>list() 各组件可以是不同类型（数值向量与字符标量），组件名 num、ch 称为标签（tags）；打印时以 $ 标签形式逐块显示（教材 4.1，页 71–72）。</p></div>
+  </div>
+</div>
+<div class="qcard" data-key="3.1-2" data-text="3.1-2 创建列表，元素依次是 5、c(3,4)、TRUE list(5, c(3,4), TRUE) 标签可省略，此时按位置以 [[1]]、[[2]]、[[3]] 索引；分别存放数值 5、数值向量 c(3,4)、逻辑值 TRUE，体现列表的异质性（教材 4.1，页 72）。">
+  <div class="qhead"><span class="qnum">3.1-2</span><span class="qtext">创建列表，元素依次是 5、c(3,4)、TRUE</span></div>
+  <div class="qbody">
+    <div class="codewrap"><div class="codelabel">标准答案<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code"><code>list(5, c(3,4), TRUE)</code></pre></div>
+    <div class="outwrap"><div class="outlabel">R 运行结果（R 4.5.3 实测 / 与解答 PPT 核对）</div><pre class="output"><code>[[1]]
+[1] 5
+
+[[2]]
+[1] 3 4
+
+[[3]]
+[1] TRUE</code></pre></div>
+    <div class="explain"><span class="explain-tag">解释</span><p>标签可省略，此时按位置以 [[1]]、[[2]]、[[3]] 索引；分别存放数值 5、数值向量 c(3,4)、逻辑值 TRUE，体现列表的异质性（教材 4.1，页 72）。</p></div>
+  </div>
+</div>
+</div>
+<div class="subsection" id="sub-3.2">
+  <h4>3.2 两个列表合并</h4>
+  
+<div class="qcard" data-key="3.2-1" data-text="3.2-1 合并 L1=list(x=1)，L2=list(y=2) L1 &lt;- list(x = 1)
+L2 &lt;- list(y = 2)
+c(L1, L2) 用 c() 拼接两个列表得到含两个带标签组件的新列表 $x=1、$y=2；注意这不是 c(1, 2) 的数值相加（教材 4.2.2，页 75；作业 3（2）.R 第 7 题）。">
+  <div class="qhead"><span class="qnum">3.2-1</span><span class="qtext">合并 L1=list(x=1)，L2=list(y=2)</span></div>
+  <div class="qbody">
+    <div class="codewrap"><div class="codelabel">标准答案<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code"><code>L1 &lt;- list(x = 1)
+L2 &lt;- list(y = 2)
+c(L1, L2)</code></pre></div>
+    <div class="outwrap"><div class="outlabel">R 运行结果（R 4.5.3 实测 / 与解答 PPT 核对）</div><pre class="output"><code>$x
+[1] 1
+
+$y
+[1] 2</code></pre></div>
+    <div class="explain"><span class="explain-tag">解释</span><p>用 c() 拼接两个列表得到含两个带标签组件的新列表 $x=1、$y=2；注意这不是 c(1, 2) 的数值相加（教材 4.2.2，页 75；作业 3（2）.R 第 7 题）。</p></div>
+  </div>
+</div>
+<div class="qcard" data-key="3.2-2" data-text="3.2-2 合并 L1=list(c(1,2))、L2=list(&quot;hi&quot;,FALSE) L1 &lt;- list(c(1,2))
+L2 &lt;- list(&quot;hi&quot;, FALSE)
+c(L1, L2) 合并后组件数为 1+2=3，分别是 [[1]]=c(1,2)、[[2]]=&quot;hi&quot;、[[3]]=FALSE；c() 对列表是“组件级连接”，不展开组件内部元素。">
+  <div class="qhead"><span class="qnum">3.2-2</span><span class="qtext">合并 L1=list(c(1,2))、L2=list(&quot;hi&quot;,FALSE)</span></div>
+  <div class="qbody">
+    <div class="codewrap"><div class="codelabel">标准答案<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code"><code>L1 &lt;- list(c(1,2))
+L2 &lt;- list(&quot;hi&quot;, FALSE)
+c(L1, L2)</code></pre></div>
+    <div class="outwrap"><div class="outlabel">R 运行结果（R 4.5.3 实测 / 与解答 PPT 核对）</div><pre class="output"><code>[[1]]
+[1] 1 2
+
+[[2]]
+[1] &quot;hi&quot;
+
+[[3]]
+[1] FALSE</code></pre></div>
+    <div class="explain"><span class="explain-tag">解释</span><p>合并后组件数为 1+2=3，分别是 [[1]]=c(1,2)、[[2]]=&quot;hi&quot;、[[3]]=FALSE；c() 对列表是“组件级连接”，不展开组件内部元素。</p></div>
+  </div>
+</div>
+</div>
+<div class="subsection" id="sub-3.3">
+  <h4>3.3 lapply()</h4>
+  
+<div class="qcard" data-key="3.3-1" data-text="3.3-1 列表 L=list(c(1,3,5), c(2,4))，对每个元素求均值，返回列表 L &lt;- list(c(1,3,5), c(2,4))
+lapply(L, mean) lapply 对每个组件分别调用 mean：mean(c(1,3,5))=3，mean(c(2,4))=3；结果始终是列表 [[1]] 3、[[2]] 3（教材 4.4.1，页 79）。">
+  <div class="qhead"><span class="qnum">3.3-1</span><span class="qtext">列表 L=list(c(1,3,5), c(2,4))，对每个元素求均值，返回列表</span></div>
+  <div class="qbody">
+    <div class="codewrap"><div class="codelabel">标准答案<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code"><code>L &lt;- list(c(1,3,5), c(2,4))
+lapply(L, mean)</code></pre></div>
+    <div class="outwrap"><div class="outlabel">R 运行结果（R 4.5.3 实测 / 与解答 PPT 核对）</div><pre class="output"><code>[[1]]
+[1] 3
+
+[[2]]
+[1] 3</code></pre></div>
+    <div class="explain"><span class="explain-tag">解释</span><p>lapply 对每个组件分别调用 mean：mean(c(1,3,5))=3，mean(c(2,4))=3；结果始终是列表 [[1]] 3、[[2]] 3（教材 4.4.1，页 79）。</p></div>
+  </div>
+</div>
+<div class="qcard" data-key="3.3-2" data-text="3.3-2 列表 L=list(1:5, 10:20)，每个元素求长度，返回列表 L &lt;- list(1:5, 10:20)
+lapply(L, length) 1:5 长度为 5，10:20 长度为 11；lapply 将 length 作用到各组件，返回 list(5, 11)，结果与 sapply(L, length) 的数值相同但类型为列表。">
+  <div class="qhead"><span class="qnum">3.3-2</span><span class="qtext">列表 L=list(1:5, 10:20)，每个元素求长度，返回列表</span></div>
+  <div class="qbody">
+    <div class="codewrap"><div class="codelabel">标准答案<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code"><code>L &lt;- list(1:5, 10:20)
+lapply(L, length)</code></pre></div>
+    <div class="outwrap"><div class="outlabel">R 运行结果（R 4.5.3 实测 / 与解答 PPT 核对）</div><pre class="output"><code>[[1]]
+[1] 5
+
+[[2]]
+[1] 11</code></pre></div>
+    <div class="explain"><span class="explain-tag">解释</span><p>1:5 长度为 5，10:20 长度为 11；lapply 将 length 作用到各组件，返回 list(5, 11)，结果与 sapply(L, length) 的数值相同但类型为列表。</p></div>
+  </div>
+</div>
+</div>
+<div class="subsection" id="sub-3.4">
+  <h4>3.4 sapply()</h4>
+  
+<div class="qcard" data-key="3.4-1" data-text="3.4-1 列表 L=list(c(1,3,5), c(2,4))，每个组件求均值，返回向量 L &lt;- list(c(1,3,5), c(2,4))
+sapply(L, mean) sapply 是 lapply 的简化版，当各组件结果都是单数值时自动简化为数值向量 c(3, 3)，便于直接参与后续向量运算（教材 4.4.1，页 79）。">
+  <div class="qhead"><span class="qnum">3.4-1</span><span class="qtext">列表 L=list(c(1,3,5), c(2,4))，每个组件求均值，返回向量</span></div>
+  <div class="qbody">
+    <div class="codewrap"><div class="codelabel">标准答案<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code"><code>L &lt;- list(c(1,3,5), c(2,4))
+sapply(L, mean)</code></pre></div>
+    <div class="outwrap"><div class="outlabel">R 运行结果（R 4.5.3 实测 / 与解答 PPT 核对）</div><pre class="output"><code>[1] 3 3</code></pre></div>
+    <div class="explain"><span class="explain-tag">解释</span><p>sapply 是 lapply 的简化版，当各组件结果都是单数值时自动简化为数值向量 c(3, 3)，便于直接参与后续向量运算（教材 4.4.1，页 79）。</p></div>
+  </div>
+</div>
+<div class="qcard" data-key="3.4-2" data-text="3.4-2 列表 L=list(1:3, 4:6)，每个组件求和，返回向量 L &lt;- list(1:3, 4:6)
+sapply(L, sum) 1+2+3=6，4+5+6=15，sapply 返回向量 c(6, 15)；与 lapply(L, sum) 相比省去了列表壳。">
+  <div class="qhead"><span class="qnum">3.4-2</span><span class="qtext">列表 L=list(1:3, 4:6)，每个组件求和，返回向量</span></div>
+  <div class="qbody">
+    <div class="codewrap"><div class="codelabel">标准答案<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code"><code>L &lt;- list(1:3, 4:6)
+sapply(L, sum)</code></pre></div>
+    <div class="outwrap"><div class="outlabel">R 运行结果（R 4.5.3 实测 / 与解答 PPT 核对）</div><pre class="output"><code>[1]  6 15</code></pre></div>
+    <div class="explain"><span class="explain-tag">解释</span><p>1+2+3=6，4+5+6=15，sapply 返回向量 c(6, 15)；与 lapply(L, sum) 相比省去了列表壳。</p></div>
+  </div>
+</div>
+</div>
+<div class="subsection" id="sub-3.5">
+  <h4>3.5 unlist()</h4>
+  
+<div class="qcard" data-key="3.5-1" data-text="3.5-1 列表 L=list(c(1,2), c(3,4)) 转为普通向量 L &lt;- list(c(1,2), c(3,4))
+unlist(L) unlist 去掉列表结构并按组件顺序展开各元素，得到普通数值向量 1 2 3 4；同名组件还会自动产生元素名（可用 unname() 去掉，教材页 79）。">
+  <div class="qhead"><span class="qnum">3.5-1</span><span class="qtext">列表 L=list(c(1,2), c(3,4)) 转为普通向量</span></div>
+  <div class="qbody">
+    <div class="codewrap"><div class="codelabel">标准答案<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code"><code>L &lt;- list(c(1,2), c(3,4))
+unlist(L)</code></pre></div>
+    <div class="outwrap"><div class="outlabel">R 运行结果（R 4.5.3 实测 / 与解答 PPT 核对）</div><pre class="output"><code>[1] 1 2 3 4</code></pre></div>
+    <div class="explain"><span class="explain-tag">解释</span><p>unlist 去掉列表结构并按组件顺序展开各元素，得到普通数值向量 1 2 3 4；同名组件还会自动产生元素名（可用 unname() 去掉，教材页 79）。</p></div>
+  </div>
+</div>
+<div class="qcard" data-key="3.5-2" data-text="3.5-2 列表 L=list(&quot;a&quot;, c(&quot;b&quot;,&quot;c&quot;)) 展开成字符向量 L &lt;- list(&quot;a&quot;, c(&quot;b&quot;,&quot;c&quot;))
+unlist(L) 各组件均为字符型，展开后按统一存储模式得到字符向量 &quot;a&quot; &quot;b&quot; &quot;c&quot;；若组件混合数值与字符，unlist 会按类型优先级统一转为字符型。">
+  <div class="qhead"><span class="qnum">3.5-2</span><span class="qtext">列表 L=list(&quot;a&quot;, c(&quot;b&quot;,&quot;c&quot;)) 展开成字符向量</span></div>
+  <div class="qbody">
+    <div class="codewrap"><div class="codelabel">标准答案<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code"><code>L &lt;- list(&quot;a&quot;, c(&quot;b&quot;,&quot;c&quot;))
+unlist(L)</code></pre></div>
+    <div class="outwrap"><div class="outlabel">R 运行结果（R 4.5.3 实测 / 与解答 PPT 核对）</div><pre class="output"><code>[1] &quot;a&quot; &quot;b&quot; &quot;c&quot;</code></pre></div>
+    <div class="explain"><span class="explain-tag">解释</span><p>各组件均为字符型，展开后按统一存储模式得到字符向量 &quot;a&quot; &quot;b&quot; &quot;c&quot;；若组件混合数值与字符，unlist 会按类型优先级统一转为字符型。</p></div>
+  </div>
+</div>
+</div>
+</section>
+<section class="topic answer-group" id="q4">
+  <div class="topic-head"><span class="topic-tag">复习题</span><h3>4. data.frame、增行列、ifelse、筛选行、median、rownames</h3></div>
+  
+<div class="subsection" id="sub-4.1">
+  <h4>4.1 data.frame()</h4>
+  
+<div class="qcard" data-key="4.1-1" data-text="4.1-1 构造数据框 df1，由 name 和 score 两列构成，name：c(&quot;A&quot;,&quot;B&quot;,&quot;C&quot;)，score：c(80,90,70) df1 &lt;- data.frame(name = c(&quot;A&quot;,&quot;B&quot;,&quot;C&quot;), score = c(80,90,70))
+df1 data.frame() 按列构造等长的列向量，得到 3 行 2 列的数据框；打印时左侧 1 2 3 是自动生成的行名（教材 1.4.5、5.1，页 10、85）。">
+  <div class="qhead"><span class="qnum">4.1-1</span><span class="qtext">构造数据框 df1，由 name 和 score 两列构成，name：c(&quot;A&quot;,&quot;B&quot;,&quot;C&quot;)，score：c(80,90,70)</span></div>
+  <div class="qbody">
+    <div class="codewrap"><div class="codelabel">标准答案<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code"><code>df1 &lt;- data.frame(name = c(&quot;A&quot;,&quot;B&quot;,&quot;C&quot;), score = c(80,90,70))
+df1</code></pre></div>
+    <div class="outwrap"><div class="outlabel">R 运行结果（R 4.5.3 实测 / 与解答 PPT 核对）</div><pre class="output"><code>  name score
+1    A    80
+2    B    90
+3    C    70</code></pre></div>
+    <div class="explain"><span class="explain-tag">解释</span><p>data.frame() 按列构造等长的列向量，得到 3 行 2 列的数据框；打印时左侧 1 2 3 是自动生成的行名（教材 1.4.5、5.1，页 10、85）。</p></div>
+  </div>
+</div>
+<div class="qcard" data-key="4.1-2" data-text="4.1-2 构造数据框 df2，由 id 和 gender 两列构成，id：1:4，gender：c(&quot;M&quot;,&quot;F&quot;,&quot;M&quot;,&quot;F&quot;) df2 &lt;- data.frame(id = 1:4, gender = c(&quot;M&quot;,&quot;F&quot;,&quot;M&quot;,&quot;F&quot;))
+df2 id 为数值列、gender 为字符列，体现数据框“各列可异质”的特点，这是它与矩阵的本质差异；两列长度均为 4，构成 4 行数据框。">
+  <div class="qhead"><span class="qnum">4.1-2</span><span class="qtext">构造数据框 df2，由 id 和 gender 两列构成，id：1:4，gender：c(&quot;M&quot;,&quot;F&quot;,&quot;M&quot;,&quot;F&quot;)</span></div>
+  <div class="qbody">
+    <div class="codewrap"><div class="codelabel">标准答案<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code"><code>df2 &lt;- data.frame(id = 1:4, gender = c(&quot;M&quot;,&quot;F&quot;,&quot;M&quot;,&quot;F&quot;))
+df2</code></pre></div>
+    <div class="outwrap"><div class="outlabel">R 运行结果（R 4.5.3 实测 / 与解答 PPT 核对）</div><pre class="output"><code>  id gender
+1  1      M
+2  2      F
+3  3      M
+4  4      F</code></pre></div>
+    <div class="explain"><span class="explain-tag">解释</span><p>id 为数值列、gender 为字符列，体现数据框“各列可异质”的特点，这是它与矩阵的本质差异；两列长度均为 4，构成 4 行数据框。</p></div>
+  </div>
+</div>
+</div>
+<div class="subsection" id="sub-4.2">
+  <h4>4.2 新增一行 / 多行</h4>
+  
+<div class="qcard" data-key="4.2-1" data-text="4.2-1 数据框 df1，新增一行：name=&quot;D&quot;, score=85 df1 &lt;- rbind(df1, data.frame(name = &quot;D&quot;, score = 85))
+df1 用 rbind 将原数据框与只含一行的新数据框按行绑定，列名需一致；结果增至 4 行，新行自动获得行号 4（教材 5.2.3，页 89）。">
+  <div class="qhead"><span class="qnum">4.2-1</span><span class="qtext">数据框 df1，新增一行：name=&quot;D&quot;, score=85</span></div>
+  <div class="qbody">
+    <div class="codewrap"><div class="codelabel">标准答案<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code"><code>df1 &lt;- rbind(df1, data.frame(name = &quot;D&quot;, score = 85))
+df1</code></pre></div>
+    <div class="outwrap"><div class="outlabel">R 运行结果（R 4.5.3 实测 / 与解答 PPT 核对）</div><pre class="output"><code>  name score
+1    A    80
+2    B    90
+3    C    70
+4    D    85</code></pre></div>
+    <div class="explain"><span class="explain-tag">解释</span><p>用 rbind 将原数据框与只含一行的新数据框按行绑定，列名需一致；结果增至 4 行，新行自动获得行号 4（教材 5.2.3，页 89）。</p></div>
+  </div>
+</div>
+<div class="qcard" data-key="4.2-2" data-text="4.2-2 数据框 df1 同时新增两行：E:95，F:66 df1 &lt;- rbind(df1, data.frame(name = c(&quot;E&quot;,&quot;F&quot;), score = c(95,66)))
+df1 构造一个 2 行的数据框再 rbind 到 df1 下方；注意两个向量的长度必须相等（均为 2），且列名与原 df1 一致，否则会按位置匹配或报错。">
+  <div class="qhead"><span class="qnum">4.2-2</span><span class="qtext">数据框 df1 同时新增两行：E:95，F:66</span></div>
+  <div class="qbody">
+    <div class="codewrap"><div class="codelabel">标准答案<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code"><code>df1 &lt;- rbind(df1, data.frame(name = c(&quot;E&quot;,&quot;F&quot;), score = c(95,66)))
+df1</code></pre></div>
+    <div class="outwrap"><div class="outlabel">R 运行结果（R 4.5.3 实测 / 与解答 PPT 核对）</div><pre class="output"><code>  name score
+1    A    80
+2    B    90
+3    C    70
+4    E    95
+5    F    66</code></pre></div>
+    <div class="explain"><span class="explain-tag">解释</span><p>构造一个 2 行的数据框再 rbind 到 df1 下方；注意两个向量的长度必须相等（均为 2），且列名与原 df1 一致，否则会按位置匹配或报错。</p></div>
+  </div>
+</div>
+</div>
+<div class="subsection" id="sub-4.3">
+  <h4>4.3 新增一列 / 多列</h4>
+  
+<div class="qcard" data-key="4.3-1" data-text="4.3-1 数据框 df1 新增一列 pass，若 score &gt;= 60，则 pass 的值为 TRUE df1$pass &lt;- df1$score &gt;= 60
+df1 df1$score &gt;= 60 是向量化比较，逐分量返回逻辑向量 c(TRUE,TRUE,TRUE)；用 $ 直接赋给新列 pass，三个分数 80、90、70 均不小于 60，故全为 TRUE（教材 2.4.1，页 26）。">
+  <div class="qhead"><span class="qnum">4.3-1</span><span class="qtext">数据框 df1 新增一列 pass，若 score &gt;= 60，则 pass 的值为 TRUE</span></div>
+  <div class="qbody">
+    <div class="codewrap"><div class="codelabel">标准答案<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code"><code>df1$pass &lt;- df1$score &gt;= 60
+df1</code></pre></div>
+    <div class="outwrap"><div class="outlabel">R 运行结果（R 4.5.3 实测 / 与解答 PPT 核对）</div><pre class="output"><code>  name score pass
+1    A    80 TRUE
+2    B    90 TRUE
+3    C    70 TRUE</code></pre></div>
+    <div class="explain"><span class="explain-tag">解释</span><p>df1$score &gt;= 60 是向量化比较，逐分量返回逻辑向量 c(TRUE,TRUE,TRUE)；用 $ 直接赋给新列 pass，三个分数 80、90、70 均不小于 60，故全为 TRUE（教材 2.4.1，页 26）。</p></div>
+  </div>
+</div>
+<div class="qcard" data-key="4.3-2" data-text="4.3-2 数据框 df1 新增两列：rank 1:3，level = c(&quot;高&quot;,&quot;高&quot;,&quot;中&quot;) df1[, c(&quot;rank&quot;,&quot;level&quot;)] &lt;- data.frame(rank = 1:3, level = c(&quot;高&quot;,&quot;高&quot;,&quot;中&quot;))
+df1 一次增加多列时，右侧用 data.frame 给出与新列名对应的列，左侧用 df[, c(...)] 指定目标列名；新数据框行数 3 必须与原 df1 一致。">
+  <div class="qhead"><span class="qnum">4.3-2</span><span class="qtext">数据框 df1 新增两列：rank 1:3，level = c(&quot;高&quot;,&quot;高&quot;,&quot;中&quot;)</span></div>
+  <div class="qbody">
+    <div class="codewrap"><div class="codelabel">标准答案<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code"><code>df1[, c(&quot;rank&quot;,&quot;level&quot;)] &lt;- data.frame(rank = 1:3, level = c(&quot;高&quot;,&quot;高&quot;,&quot;中&quot;))
+df1</code></pre></div>
+    <div class="outwrap"><div class="outlabel">R 运行结果（R 4.5.3 实测 / 与解答 PPT 核对）</div><pre class="output"><code>  name score rank level
+1    A    80    1   高
+2    B    90    2   高
+3    C    70    3   中</code></pre></div>
+    <div class="explain"><span class="explain-tag">解释</span><p>一次增加多列时，右侧用 data.frame 给出与新列名对应的列，左侧用 df[, c(...)] 指定目标列名；新数据框行数 3 必须与原 df1 一致。</p></div>
+  </div>
+</div>
+</div>
+<div class="subsection" id="sub-4.4">
+  <h4>4.4 ifelse()</h4>
+  
+<div class="qcard" data-key="4.4-1" data-text="4.4-1 df1 增加一列 grade，对 df1$score&gt;=80 赋值&quot;优秀&quot;，否则&quot;一般&quot; df1$grade &lt;- ifelse(df1$score &gt;= 80, &quot;优秀&quot;, &quot;一般&quot;)
+df1 ifelse(条件, 真值, 假值) 是向量化的条件赋值，逐行判断：80、90 满足 &gt;=80 得“优秀”，70 不满足得“一般”（教材 2.9，页 41）。">
+  <div class="qhead"><span class="qnum">4.4-1</span><span class="qtext">df1 增加一列 grade，对 df1$score&gt;=80 赋值&quot;优秀&quot;，否则&quot;一般&quot;</span></div>
+  <div class="qbody">
+    <div class="codewrap"><div class="codelabel">标准答案<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code"><code>df1$grade &lt;- ifelse(df1$score &gt;= 80, &quot;优秀&quot;, &quot;一般&quot;)
+df1</code></pre></div>
+    <div class="outwrap"><div class="outlabel">R 运行结果（R 4.5.3 实测 / 与解答 PPT 核对）</div><pre class="output"><code>  name score  grade
+1    A    80 优秀
+2    B    90 优秀
+3    C    70 一般</code></pre></div>
+    <div class="explain"><span class="explain-tag">解释</span><p>ifelse(条件, 真值, 假值) 是向量化的条件赋值，逐行判断：80、90 满足 &gt;=80 得“优秀”，70 不满足得“一般”（教材 2.9，页 41）。</p></div>
+  </div>
+</div>
+<div class="qcard" data-key="4.4-2" data-text="4.4-2 df1 增加一列 grade，&gt;=90 &quot;很好&quot;；90&gt;score&gt;=60 &quot;及格&quot;；其余 &quot;不及格&quot; df1$grade &lt;- ifelse(df1$score &gt;= 90, &quot;很好&quot;,
+                    ifelse(df1$score &gt;= 60, &quot;及格&quot;, &quot;不及格&quot;))
+df1 三档分类用两层嵌套 ifelse：先判最高档 &gt;=90（90→很好），否则进入内层再判 &gt;=60（80、70→及格），其余为“不及格”。教材录音指出“Exlse 只要用两层嵌套”。">
+  <div class="qhead"><span class="qnum">4.4-2</span><span class="qtext">df1 增加一列 grade，&gt;=90 &quot;很好&quot;；90&gt;score&gt;=60 &quot;及格&quot;；其余 &quot;不及格&quot;</span></div>
+  <div class="qbody">
+    <div class="codewrap"><div class="codelabel">标准答案<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code"><code>df1$grade &lt;- ifelse(df1$score &gt;= 90, &quot;很好&quot;,
+                    ifelse(df1$score &gt;= 60, &quot;及格&quot;, &quot;不及格&quot;))
+df1</code></pre></div>
+    <div class="outwrap"><div class="outlabel">R 运行结果（R 4.5.3 实测 / 与解答 PPT 核对）</div><pre class="output"><code>  name score  grade
+1    A    80 及格
+2    B    90 很好
+3    C    70 及格</code></pre></div>
+    <div class="explain"><span class="explain-tag">解释</span><p>三档分类用两层嵌套 ifelse：先判最高档 &gt;=90（90→很好），否则进入内层再判 &gt;=60（80、70→及格），其余为“不及格”。教材录音指出“Exlse 只要用两层嵌套”。</p></div>
+  </div>
+</div>
+</div>
+<div class="subsection" id="sub-4.5">
+  <h4>4.5 筛选满足条件的行</h4>
+  
+<div class="qcard" data-key="4.5-1" data-text="4.5-1 对于数据框 df1，筛选 score &gt; 75 的行 df1[df1$score &gt; 75, ] df1$score &gt; 75 生成长度为 3 的逻辑向量 c(TRUE, TRUE, FALSE)，放在行下标位置即保留对应行 A(80)、B(90)；逗号后为空表示保留所有列（教材 5.2.1，页 87）。">
+  <div class="qhead"><span class="qnum">4.5-1</span><span class="qtext">对于数据框 df1，筛选 score &gt; 75 的行</span></div>
+  <div class="qbody">
+    <div class="codewrap"><div class="codelabel">标准答案<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code"><code>df1[df1$score &gt; 75, ]</code></pre></div>
+    <div class="outwrap"><div class="outlabel">R 运行结果（R 4.5.3 实测 / 与解答 PPT 核对）</div><pre class="output"><code>  name score
+1    A    80
+2    B    90</code></pre></div>
+    <div class="explain"><span class="explain-tag">解释</span><p>df1$score &gt; 75 生成长度为 3 的逻辑向量 c(TRUE, TRUE, FALSE)，放在行下标位置即保留对应行 A(80)、B(90)；逗号后为空表示保留所有列（教材 5.2.1，页 87）。</p></div>
+  </div>
+</div>
+<div class="qcard" data-key="4.5-2" data-text="4.5-2 对于数据框 df1，筛选 name 不是 &quot;A&quot; 的行 df1[df1$name != &quot;A&quot;, ] != 表示不等于，逻辑向量为 c(FALSE, TRUE, TRUE)，保留 B、C 两行；输出行号仍为原来的 2、3，因为行过滤不自动重排行名。">
+  <div class="qhead"><span class="qnum">4.5-2</span><span class="qtext">对于数据框 df1，筛选 name 不是 &quot;A&quot; 的行</span></div>
+  <div class="qbody">
+    <div class="codewrap"><div class="codelabel">标准答案<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code"><code>df1[df1$name != &quot;A&quot;, ]</code></pre></div>
+    <div class="outwrap"><div class="outlabel">R 运行结果（R 4.5.3 实测 / 与解答 PPT 核对）</div><pre class="output"><code>  name score
+2    B    90
+3    C    70</code></pre></div>
+    <div class="explain"><span class="explain-tag">解释</span><p>!= 表示不等于，逻辑向量为 c(FALSE, TRUE, TRUE)，保留 B、C 两行；输出行号仍为原来的 2、3，因为行过滤不自动重排行名。</p></div>
+  </div>
+</div>
+</div>
+<div class="subsection" id="sub-4.6">
+  <h4>4.6 median()</h4>
+  
+<div class="qcard" data-key="4.6-1" data-text="4.6-1 求向量 c(1,3,5,7,9) 的中位数 median(c(1,3,5,7,9)) 5 个数已按升序排列，中间第 3 个数为 5，故中位数为 5；若存在 NA 需加 na.rm = TRUE。">
+  <div class="qhead"><span class="qnum">4.6-1</span><span class="qtext">求向量 c(1,3,5,7,9) 的中位数</span></div>
+  <div class="qbody">
+    <div class="codewrap"><div class="codelabel">标准答案<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code"><code>median(c(1,3,5,7,9))</code></pre></div>
+    <div class="outwrap"><div class="outlabel">R 运行结果（R 4.5.3 实测 / 与解答 PPT 核对）</div><pre class="output"><code>[1] 5</code></pre></div>
+    <div class="explain"><span class="explain-tag">解释</span><p>5 个数已按升序排列，中间第 3 个数为 5，故中位数为 5；若存在 NA 需加 na.rm = TRUE。</p></div>
+  </div>
+</div>
+<div class="qcard" data-key="4.6-2" data-text="4.6-2 取数据框 df1 的 score 列，计算中位数 df1 &lt;- data.frame(name = c(&quot;A&quot;,&quot;B&quot;,&quot;C&quot;), score = c(80,90,70))
+median(df1$score) score 列排序后为 70、80、90，中间值为 80，中位数为 80；注意中位数与均值不同（此例均值也是 80，但分布偏斜时会分离）。">
+  <div class="qhead"><span class="qnum">4.6-2</span><span class="qtext">取数据框 df1 的 score 列，计算中位数</span></div>
+  <div class="qbody">
+    <div class="codewrap"><div class="codelabel">标准答案<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code"><code>df1 &lt;- data.frame(name = c(&quot;A&quot;,&quot;B&quot;,&quot;C&quot;), score = c(80,90,70))
+median(df1$score)</code></pre></div>
+    <div class="outwrap"><div class="outlabel">R 运行结果（R 4.5.3 实测 / 与解答 PPT 核对）</div><pre class="output"><code>[1] 80</code></pre></div>
+    <div class="explain"><span class="explain-tag">解释</span><p>score 列排序后为 70、80、90，中间值为 80，中位数为 80；注意中位数与均值不同（此例均值也是 80，但分布偏斜时会分离）。</p></div>
+  </div>
+</div>
+</div>
+<div class="subsection" id="sub-4.7">
+  <h4>4.7 rownames()</h4>
+  
+<div class="qcard" data-key="4.7-1" data-text="4.7-1 给数据框 df1 的行命名为 s1, s2, s3 df1 &lt;- data.frame(name = c(&quot;A&quot;,&quot;B&quot;,&quot;C&quot;), score = c(80,90,70))
+rownames(df1) &lt;- c(&quot;s1&quot;,&quot;s2&quot;,&quot;s3&quot;)
+df1 rownames(df1) &lt;- 字符向量 可替换默认数字行名，行名长度必须等于 nrow(df1)；打印时左侧显示 s1、s2、s3（作业 R.4.R 第 12 题同法）。">
+  <div class="qhead"><span class="qnum">4.7-1</span><span class="qtext">给数据框 df1 的行命名为 s1, s2, s3</span></div>
+  <div class="qbody">
+    <div class="codewrap"><div class="codelabel">标准答案<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code"><code>df1 &lt;- data.frame(name = c(&quot;A&quot;,&quot;B&quot;,&quot;C&quot;), score = c(80,90,70))
+rownames(df1) &lt;- c(&quot;s1&quot;,&quot;s2&quot;,&quot;s3&quot;)
+df1</code></pre></div>
+    <div class="outwrap"><div class="outlabel">R 运行结果（R 4.5.3 实测 / 与解答 PPT 核对）</div><pre class="output"><code>   name score
+s1    A    80
+s2    B    90
+s3    C    70</code></pre></div>
+    <div class="explain"><span class="explain-tag">解释</span><p>rownames(df1) &lt;- 字符向量 可替换默认数字行名，行名长度必须等于 nrow(df1)；打印时左侧显示 s1、s2、s3（作业 R.4.R 第 12 题同法）。</p></div>
+  </div>
+</div>
+<div class="qcard" data-key="4.7-2" data-text="4.7-2 输出数据框 df1 的行名 rownames(df1) 不带赋值地调用 rownames(df1) 返回当前行名组成的字符向量 c(&quot;s1&quot;,&quot;s2&quot;,&quot;s3&quot;)；若要恢复默认行号可用 rownames(df1) &lt;- NULL。">
+  <div class="qhead"><span class="qnum">4.7-2</span><span class="qtext">输出数据框 df1 的行名</span></div>
+  <div class="qbody">
+    <div class="codewrap"><div class="codelabel">标准答案<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code"><code>rownames(df1)</code></pre></div>
+    <div class="outwrap"><div class="outlabel">R 运行结果（R 4.5.3 实测 / 与解答 PPT 核对）</div><pre class="output"><code>[1] &quot;s1&quot; &quot;s2&quot; &quot;s3&quot;</code></pre></div>
+    <div class="explain"><span class="explain-tag">解释</span><p>不带赋值地调用 rownames(df1) 返回当前行名组成的字符向量 c(&quot;s1&quot;,&quot;s2&quot;,&quot;s3&quot;)；若要恢复默认行号可用 rownames(df1) &lt;- NULL。</p></div>
+  </div>
+</div>
+</div>
+</section>
+<section class="topic answer-group" id="q5">
+  <div class="topic-head"><span class="topic-tag">复习题</span><h3>5. factor、as.factor、as.character、tapply、sum、gl</h3></div>
+  
+<div class="subsection" id="sub-5.1">
+  <h4>5.1 factor()，levels</h4>
+  
+<div class="qcard" data-key="5.1-1" data-text="5.1-1 向量 c(&quot;低&quot;,&quot;中&quot;,&quot;高&quot;) 转为因子，因子水平顺序设置为：低、中、高 x &lt;- c(&quot;低&quot;,&quot;中&quot;,&quot;高&quot;)
+factor(x, levels = c(&quot;低&quot;,&quot;中&quot;,&quot;高&quot;)) levels 参数显式指定全部水平及顺序，打印时显示取值与 Levels: 低 中 高；显式设定水平可避免不同区域设置下中文自动排序不一致（教材 6.1，页 102–103）。">
+  <div class="qhead"><span class="qnum">5.1-1</span><span class="qtext">向量 c(&quot;低&quot;,&quot;中&quot;,&quot;高&quot;) 转为因子，因子水平顺序设置为：低、中、高</span></div>
+  <div class="qbody">
+    <div class="codewrap"><div class="codelabel">标准答案<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code"><code>x &lt;- c(&quot;低&quot;,&quot;中&quot;,&quot;高&quot;)
+factor(x, levels = c(&quot;低&quot;,&quot;中&quot;,&quot;高&quot;))</code></pre></div>
+    <div class="outwrap"><div class="outlabel">R 运行结果（R 4.5.3 实测 / 与解答 PPT 核对）</div><pre class="output"><code>[1] 低 中 高
+Levels: 低 中 高</code></pre></div>
+    <div class="explain"><span class="explain-tag">解释</span><p>levels 参数显式指定全部水平及顺序，打印时显示取值与 Levels: 低 中 高；显式设定水平可避免不同区域设置下中文自动排序不一致（教材 6.1，页 102–103）。</p></div>
+  </div>
+</div>
+<div class="qcard" data-key="5.1-2" data-text="5.1-2 向量 c(&quot;B&quot;,&quot;A&quot;,&quot;C&quot;) 转为因子，因子水平顺序设置为：A, B, C x &lt;- c(&quot;B&quot;,&quot;A&quot;,&quot;C&quot;)
+factor(x, levels = c(&quot;A&quot;,&quot;B&quot;,&quot;C&quot;)) 向量取值顺序仍为 B A C，但水平顺序是 A B C；这说明“数据显示顺序”与“因子水平顺序”相互独立，而 sort()、tapply() 按水平顺序排列结果。">
+  <div class="qhead"><span class="qnum">5.1-2</span><span class="qtext">向量 c(&quot;B&quot;,&quot;A&quot;,&quot;C&quot;) 转为因子，因子水平顺序设置为：A, B, C</span></div>
+  <div class="qbody">
+    <div class="codewrap"><div class="codelabel">标准答案<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code"><code>x &lt;- c(&quot;B&quot;,&quot;A&quot;,&quot;C&quot;)
+factor(x, levels = c(&quot;A&quot;,&quot;B&quot;,&quot;C&quot;))</code></pre></div>
+    <div class="outwrap"><div class="outlabel">R 运行结果（R 4.5.3 实测 / 与解答 PPT 核对）</div><pre class="output"><code>[1] B A C
+Levels: A B C</code></pre></div>
+    <div class="explain"><span class="explain-tag">解释</span><p>向量取值顺序仍为 B A C，但水平顺序是 A B C；这说明“数据显示顺序”与“因子水平顺序”相互独立，而 sort()、tapply() 按水平顺序排列结果。</p></div>
+  </div>
+</div>
+</div>
+<div class="subsection" id="sub-5.2">
+  <h4>5.2 as.factor()</h4>
+  
+<div class="qcard" data-key="5.2-1" data-text="5.2-1 字符向量 c(&quot;男&quot;,&quot;女&quot;,&quot;男&quot;) 转为因子 as.factor(c(&quot;男&quot;,&quot;女&quot;,&quot;男&quot;)) as.factor 是 factor 的便捷转换形式，自动以去重并排序后的唯一值作为水平，得到 Levels: 男 女（中文排序依系统区域设置而定）。">
+  <div class="qhead"><span class="qnum">5.2-1</span><span class="qtext">字符向量 c(&quot;男&quot;,&quot;女&quot;,&quot;男&quot;) 转为因子</span></div>
+  <div class="qbody">
+    <div class="codewrap"><div class="codelabel">标准答案<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code"><code>as.factor(c(&quot;男&quot;,&quot;女&quot;,&quot;男&quot;))</code></pre></div>
+    <div class="outwrap"><div class="outlabel">R 运行结果（R 4.5.3 实测 / 与解答 PPT 核对）</div><pre class="output"><code>[1] 男 女 男
+Levels: 女 男</code></pre></div>
+    <div class="explain"><span class="explain-tag">解释</span><p>as.factor 是 factor 的便捷转换形式，自动以去重并排序后的唯一值作为水平，得到 Levels: 男 女（中文排序依系统区域设置而定）。</p></div>
+  </div>
+</div>
+<div class="qcard" data-key="5.2-2" data-text="5.2-2 数字向量 c(1,2,1) 转为因子 as.factor(c(1,2,1)) 数值被当作类别编码转换为因子，水平以字符形式记录为 &quot;1&quot; &quot;2&quot;；此时不能直接 as.numeric(f) 还原原数值，若原数值有语义应使用 as.numeric(as.character(f))（作业 6.R 第 24 题）。">
+  <div class="qhead"><span class="qnum">5.2-2</span><span class="qtext">数字向量 c(1,2,1) 转为因子</span></div>
+  <div class="qbody">
+    <div class="codewrap"><div class="codelabel">标准答案<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code"><code>as.factor(c(1,2,1))</code></pre></div>
+    <div class="outwrap"><div class="outlabel">R 运行结果（R 4.5.3 实测 / 与解答 PPT 核对）</div><pre class="output"><code>[1] 1 2 1
+Levels: 1 2</code></pre></div>
+    <div class="explain"><span class="explain-tag">解释</span><p>数值被当作类别编码转换为因子，水平以字符形式记录为 &quot;1&quot; &quot;2&quot;；此时不能直接 as.numeric(f) 还原原数值，若原数值有语义应使用 as.numeric(as.character(f))（作业 6.R 第 24 题）。</p></div>
+  </div>
+</div>
+</div>
+<div class="subsection" id="sub-5.3">
+  <h4>5.3 as.character()</h4>
+  
+<div class="qcard" data-key="5.3-1" data-text="5.3-1 因子 factor(c(&quot;a&quot;,&quot;b&quot;)) 转为字符型向量 as.character(factor(c(&quot;a&quot;,&quot;b&quot;))) 因子内部以水平编号存储，as.character() 按编号查回水平标签，得到字符向量 &quot;a&quot; &quot;b&quot;，去掉 Levels 属性。">
+  <div class="qhead"><span class="qnum">5.3-1</span><span class="qtext">因子 factor(c(&quot;a&quot;,&quot;b&quot;)) 转为字符型向量</span></div>
+  <div class="qbody">
+    <div class="codewrap"><div class="codelabel">标准答案<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code"><code>as.character(factor(c(&quot;a&quot;,&quot;b&quot;)))</code></pre></div>
+    <div class="outwrap"><div class="outlabel">R 运行结果（R 4.5.3 实测 / 与解答 PPT 核对）</div><pre class="output"><code>[1] &quot;a&quot; &quot;b&quot;</code></pre></div>
+    <div class="explain"><span class="explain-tag">解释</span><p>因子内部以水平编号存储，as.character() 按编号查回水平标签，得到字符向量 &quot;a&quot; &quot;b&quot;，去掉 Levels 属性。</p></div>
+  </div>
+</div>
+<div class="qcard" data-key="5.3-2" data-text="5.3-2 因子 factor(c(&quot;低&quot;,&quot;中&quot;)) 转为字符型向量 as.character(factor(c(&quot;低&quot;,&quot;中&quot;))) 同样按水平映射还原为中文字符向量 &quot;低&quot; &quot;中&quot;；这是合并多个因子、或把因子作为普通字符串处理时的标准做法（作业 6.R 第 19 题）。">
+  <div class="qhead"><span class="qnum">5.3-2</span><span class="qtext">因子 factor(c(&quot;低&quot;,&quot;中&quot;)) 转为字符型向量</span></div>
+  <div class="qbody">
+    <div class="codewrap"><div class="codelabel">标准答案<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code"><code>as.character(factor(c(&quot;低&quot;,&quot;中&quot;)))</code></pre></div>
+    <div class="outwrap"><div class="outlabel">R 运行结果（R 4.5.3 实测 / 与解答 PPT 核对）</div><pre class="output"><code>[1] &quot;低&quot; &quot;中&quot;</code></pre></div>
+    <div class="explain"><span class="explain-tag">解释</span><p>同样按水平映射还原为中文字符向量 &quot;低&quot; &quot;中&quot;；这是合并多个因子、或把因子作为普通字符串处理时的标准做法（作业 6.R 第 19 题）。</p></div>
+  </div>
+</div>
+</div>
+<div class="subsection" id="sub-5.4">
+  <h4>5.4 tapply()</h4>
+  
+<div class="qcard" data-key="5.4-1" data-text="5.4-1 score：c(80,90,75,85)；group：c(&quot;一班&quot;,&quot;一班&quot;,&quot;二班&quot;,&quot;二班&quot;)，按 group 分组求 score 的平均值 score &lt;- c(80,90,75,85)
+group &lt;- c(&quot;一班&quot;,&quot;一班&quot;,&quot;二班&quot;,&quot;二班&quot;)
+tapply(score, group, mean) tapply 先把 group 转为因子并按水平切分 score：一班对应 80、90（均值 85），二班对应 75、85（均值 80）；返回以组名为名称的向量（教材 6.2.1，页 103–104）。注：中文水平排序随 R 版本/区域设置变化，PPT 中原输出为“二班 一班：80 85”，R 4.5.3 UTF-8 输出为“一班 二班：85 80”，数值对应关系完全一致。如需固定顺序，用 factor(group, levels=c(&quot;一班&quot;,&quot;二班&quot;))。">
+  <div class="qhead"><span class="qnum">5.4-1</span><span class="qtext">score：c(80,90,75,85)；group：c(&quot;一班&quot;,&quot;一班&quot;,&quot;二班&quot;,&quot;二班&quot;)，按 group 分组求 score 的平均值</span></div>
+  <div class="qbody">
+    <div class="codewrap"><div class="codelabel">标准答案<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code"><code>score &lt;- c(80,90,75,85)
+group &lt;- c(&quot;一班&quot;,&quot;一班&quot;,&quot;二班&quot;,&quot;二班&quot;)
+tapply(score, group, mean)</code></pre></div>
+    <div class="outwrap"><div class="outlabel">R 运行结果（R 4.5.3 实测 / 与解答 PPT 核对）</div><pre class="output"><code>一班 二班 
+    85     80</code></pre></div>
+    <div class="explain"><span class="explain-tag">解释</span><p>tapply 先把 group 转为因子并按水平切分 score：一班对应 80、90（均值 85），二班对应 75、85（均值 80）；返回以组名为名称的向量（教材 6.2.1，页 103–104）。注：中文水平排序随 R 版本/区域设置变化，PPT 中原输出为“二班 一班：80 85”，R 4.5.3 UTF-8 输出为“一班 二班：85 80”，数值对应关系完全一致。如需固定顺序，用 factor(group, levels=c(&quot;一班&quot;,&quot;二班&quot;))。</p></div>
+  </div>
+</div>
+<div class="qcard" data-key="5.4-2" data-text="5.4-2 score：c(80,90,75,85)；group：c(&quot;一班&quot;,&quot;一班&quot;,&quot;二班&quot;,&quot;二班&quot;)，按 group 分组求 score 的和 tapply(score, group, sum) 把第三个参数换成 sum 即按组求和：一班 80+90=170，二班 75+85=160。tapply(x, f, g) 的本质是对每个水平对应的子集分别调用 g（教材 6.2.1）。">
+  <div class="qhead"><span class="qnum">5.4-2</span><span class="qtext">score：c(80,90,75,85)；group：c(&quot;一班&quot;,&quot;一班&quot;,&quot;二班&quot;,&quot;二班&quot;)，按 group 分组求 score 的和</span></div>
+  <div class="qbody">
+    <div class="codewrap"><div class="codelabel">标准答案<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code"><code>tapply(score, group, sum)</code></pre></div>
+    <div class="outwrap"><div class="outlabel">R 运行结果（R 4.5.3 实测 / 与解答 PPT 核对）</div><pre class="output"><code>一班 二班 
+   170    160</code></pre></div>
+    <div class="explain"><span class="explain-tag">解释</span><p>把第三个参数换成 sum 即按组求和：一班 80+90=170，二班 75+85=160。tapply(x, f, g) 的本质是对每个水平对应的子集分别调用 g（教材 6.2.1）。</p></div>
+  </div>
+</div>
+</div>
+<div class="subsection" id="sub-5.5">
+  <h4>5.5 sum()</h4>
+  
+<div class="qcard" data-key="5.5-1" data-text="5.5-1 求向量 1:10 的总和 sum(1:10) sum 对向量所有分量求和，1+2+…+10 = 10×11/2 = 55；遇到 NA 时需设置 na.rm = TRUE 才能忽略缺失值。">
+  <div class="qhead"><span class="qnum">5.5-1</span><span class="qtext">求向量 1:10 的总和</span></div>
+  <div class="qbody">
+    <div class="codewrap"><div class="codelabel">标准答案<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code"><code>sum(1:10)</code></pre></div>
+    <div class="outwrap"><div class="outlabel">R 运行结果（R 4.5.3 实测 / 与解答 PPT 核对）</div><pre class="output"><code>[1] 55</code></pre></div>
+    <div class="explain"><span class="explain-tag">解释</span><p>sum 对向量所有分量求和，1+2+…+10 = 10×11/2 = 55；遇到 NA 时需设置 na.rm = TRUE 才能忽略缺失值。</p></div>
+  </div>
+</div>
+<div class="qcard" data-key="5.5-2" data-text="5.5-2 对于数据框 df1，name：c(&quot;A&quot;,&quot;B&quot;,&quot;C&quot;)，score：c(80,90,70)，求 score 的总和 df1 &lt;- data.frame(name = c(&quot;A&quot;,&quot;B&quot;,&quot;C&quot;), score = c(80,90,70))
+sum(df1$score) 通过 $ 取出 score 数值列再求和：80+90+70=240；若对字符列调用 sum() 会报错，须先确认列类型。">
+  <div class="qhead"><span class="qnum">5.5-2</span><span class="qtext">对于数据框 df1，name：c(&quot;A&quot;,&quot;B&quot;,&quot;C&quot;)，score：c(80,90,70)，求 score 的总和</span></div>
+  <div class="qbody">
+    <div class="codewrap"><div class="codelabel">标准答案<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code"><code>df1 &lt;- data.frame(name = c(&quot;A&quot;,&quot;B&quot;,&quot;C&quot;), score = c(80,90,70))
+sum(df1$score)</code></pre></div>
+    <div class="outwrap"><div class="outlabel">R 运行结果（R 4.5.3 实测 / 与解答 PPT 核对）</div><pre class="output"><code>[1] 240</code></pre></div>
+    <div class="explain"><span class="explain-tag">解释</span><p>通过 $ 取出 score 数值列再求和：80+90+70=240；若对字符列调用 sum() 会报错，须先确认列类型。</p></div>
+  </div>
+</div>
+</div>
+<div class="subsection" id="sub-5.6">
+  <h4>5.6 gl()，labels</h4>
+  
+<div class="qcard" data-key="5.6-1" data-text="5.6-1 生成因子，2 个水平，每个水平重复 3 次，标签 &quot;组1&quot;,&quot;组2&quot; gl(n = 2, k = 3, labels = c(&quot;组1&quot;,&quot;组2&quot;)) gl 即 generate levels：n=2 表示 2 个水平，k=3 表示每个水平连续重复 3 次，labels 指定水平标签；结果按“组1 组1 组1 组2 组2 组2”排列，Levels: 组1 组2。常用于实验设计的处理组编码。">
+  <div class="qhead"><span class="qnum">5.6-1</span><span class="qtext">生成因子，2 个水平，每个水平重复 3 次，标签 &quot;组1&quot;,&quot;组2&quot;</span></div>
+  <div class="qbody">
+    <div class="codewrap"><div class="codelabel">标准答案<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code"><code>gl(n = 2, k = 3, labels = c(&quot;组1&quot;,&quot;组2&quot;))</code></pre></div>
+    <div class="outwrap"><div class="outlabel">R 运行结果（R 4.5.3 实测 / 与解答 PPT 核对）</div><pre class="output"><code>[1] 组1 组1 组1 组2 组2 组2
+Levels: 组1 组2</code></pre></div>
+    <div class="explain"><span class="explain-tag">解释</span><p>gl 即 generate levels：n=2 表示 2 个水平，k=3 表示每个水平连续重复 3 次，labels 指定水平标签；结果按“组1 组1 组1 组2 组2 组2”排列，Levels: 组1 组2。常用于实验设计的处理组编码。</p></div>
+  </div>
+</div>
+<div class="qcard" data-key="5.6-2" data-text="5.6-2 生成因子，3 个水平，每个重复 2 次，标签 &quot;A&quot;,&quot;B&quot;,&quot;C&quot; gl(n = 3, k = 2, labels = c(&quot;A&quot;,&quot;B&quot;,&quot;C&quot;)) 3 个水平各重复 2 次，共 6 个元素 A A B B C C，Levels: A B C；也可加 length 参数指定总长度以实现不等重复次数。">
+  <div class="qhead"><span class="qnum">5.6-2</span><span class="qtext">生成因子，3 个水平，每个重复 2 次，标签 &quot;A&quot;,&quot;B&quot;,&quot;C&quot;</span></div>
+  <div class="qbody">
+    <div class="codewrap"><div class="codelabel">标准答案<button class="copy" type="button" onclick="copyCode(this)">复制</button></div><pre class="code"><code>gl(n = 3, k = 2, labels = c(&quot;A&quot;,&quot;B&quot;,&quot;C&quot;))</code></pre></div>
+    <div class="outwrap"><div class="outlabel">R 运行结果（R 4.5.3 实测 / 与解答 PPT 核对）</div><pre class="output"><code>[1] A A B B C C
+Levels: A B C</code></pre></div>
+    <div class="explain"><span class="explain-tag">解释</span><p>3 个水平各重复 2 次，共 6 个元素 A A B B C C，Levels: A B C；也可加 length 参数指定总长度以实现不等重复次数。</p></div>
+  </div>
+</div>
+</div>
+</section>
+</div>
+<div class="empty" id="empty">没有匹配的复习题，请更换关键词。</div>
+
+<h2 class="part-title" id="homework-map">第三部分　15 份作业与教材章节全景对照</h2>
+<p class="part-desc">除提纲一覆盖的基础数据结构外，作业还涉及编程结构、分布模拟、假设检验、文件读写、字符串与绘图，按文件顺序汇总如下，便于按周回溯。</p>
+<section class="topic">
+<table>
+<thead><tr><th style="width:30%">作业文件</th><th style="width:24%">教材对应章节</th><th>主要函数与主题</th></tr></thead>
+<tbody><tr><td class="mono">24105021021方婧瑜1(1).R</td><td>第 1 章、第 2 章、第 8 章</td><td>c / : / rep / seq / sort / length / which / as.integer / 自定义函数 / ggplot 分类散点</td></tr><tr><td class="mono">24105021021方婧瑜2.R</td><td>第 1 章 1.4.3、第 3 章</td><td>matrix / 矩阵四则与 %*% / t / det / solve / 索引与 drop=FALSE / rbind、cbind / apply</td></tr><tr><td class="mono">24105021021方婧瑜3.r</td><td>第 3 章 3.8 高维数组</td><td>array / dim / dimnames / 数组索引 / apply / pixmap 图像处理</td></tr><tr><td class="mono">24105021021方婧瑜3（2）.R</td><td>第 4 章 列表</td><td>list / $ 与 [[ ]] / c 合并列表 / lapply / sapply / unlist / 匿名函数</td></tr><tr><td class="mono">24105021021方婧瑜R.4.R</td><td>第 1 章 1.4.5、第 5 章 数据框</td><td>data.frame / 增行列 / 筛选 / median / rownames / ifelse / complete.cases / 成绩表脸谱图</td></tr><tr><td class="mono">24105021021方婧瑜6.R</td><td>第 6 章 因子和表</td><td>factor / levels / as.character / as.numeric / gl / sort / table / tapply / split / by / cut</td></tr><tr><td class="mono">24105021021方婧瑜7.R</td><td>第 6 章 表与分组</td><td>table / xtabs / ftable / aggregate / cut / prop.table / addmargins</td></tr><tr><td class="mono">24105021021方婧瑜8(1).R</td><td>第 7 章 编程结构</td><td>算术与逻辑运算符 / %% %/% / if-else / 嵌套 ifelse / for、while、repeat / 自定义二元运算符</td></tr><tr><td class="mono">24105021021方婧瑜9.R</td><td>第 8 章 数学运算与模拟</td><td>factorial / prod / cumsum / pmin、pmax / nlm、optimize / D / integrate / order / 集合运算 / combn</td></tr><tr><td class="mono">24105021021方婧瑜10.R</td><td>第 8 章 8.2、8.6 分布与模拟</td><td>sample / set.seed / runif、rexp、rt、rf、rnorm / d、p、q 系列 / 二项、泊松、正态绘制</td></tr><tr><td class="mono">24105021021方婧瑜11.R</td><td>第 8 章及数理统计</td><td>z.test / t.test / var.test / shapiro.test / 单样本、独立样本、配对样本置信区间</td></tr><tr><td class="mono">24105021021方婧瑜12.R</td><td>假设检验综合</td><td>t.test / var.test / binom.test / chisq.test / 拟合优度与分布拟合</td></tr><tr><td class="mono">24105021021方婧瑜13.R</td><td>第 10 章 输入与输出</td><td>read.csv / read.table / write.csv / write.table / saveRDS / readRDS / save / load / readxl、openxlsx</td></tr><tr><td class="mono">24105021021方婧瑜14.R</td><td>第 11 章 字符串操作</td><td>grep / regexpr / gregexpr / nchar / strsplit / substr / paste / paste0 / sprintf / 影评数据处理</td></tr><tr><td class="mono">24105021021方婧瑜15.R</td><td>第 12 章 绘图</td><td>plot / lines / points / rect / hist / curve / abline / locator / recordPlot / density / persp / faces</td></tr></tbody>
+</table>
+</section>
+
+<div class="submit" id="submit">
+<strong>提交要求（摘自《2026《R》复习提纲.docx》）：</strong>在机房电脑提交两份内容相同的文件，命名为「完整学号紧接姓名16.R」与「完整学号紧接姓名16.txt」。<br>
+<strong>临考提醒：</strong>① 区分 rep(times) 与 rep(each)、matrix(byrow) 默认值；② 提取单行/单列保留矩阵必须用 drop = FALSE；③ lapply 返回列表、sapply 尽量简化为向量、c() 合并列表；④ rbind 增行 / 直接 $ 增列 / 逻辑向量筛选行 / 嵌套 ifelse 多档分类；⑤ factor 的 levels 决定水平顺序，as.numeric(因子) 取的是水平编号而非原数值。
+</div>
+
+<footer>资料来源：《R语言编程艺术》（Norman Matloff 著；陈堰平、邱怡轩、潘岚锋、熊熹译，机械工业出版社，2013）（扫描版，页码按印刷页核对）；工作区 2026《R》复习提纲.docx、2026《R》复习题解答.pptx、r复习课录音.docx 及 15 份 R 作业脚本。所有复习题输出经 R 4.5.3 实测。</footer>
+</main>
+</div>
+<script>
+function copyCode(btn){
+  var pre = btn.closest('.codewrap').querySelector('pre');
+  var txt = pre.innerText;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(function(){ btn.textContent='已复制'; setTimeout(function(){btn.textContent='复制';},1200); });
+  } else {
+    var ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select();
+    try{document.execCommand('copy'); btn.textContent='已复制'; setTimeout(function(){btn.textContent='复制';},1200);}catch(e){}
+    document.body.removeChild(ta);
+  }
+}
+function toggleCards(show){
+  document.querySelectorAll('.qcard').forEach(function(c){ c.style.display = show ? '' : 'none'; });
+  document.getElementById('empty').style.display='none';
+  document.getElementById('count').textContent = show ? '共 56 道标准答案' : '已折叠全部题目';
+}
+document.getElementById('search').addEventListener('input', function(){
+  var kw=this.value.trim().toLowerCase(), cards=document.querySelectorAll('.qcard'), n=0;
+  cards.forEach(function(c){
+    if(!kw){ c.style.display=''; n++; return; }
+    var hit=(c.getAttribute('data-text')||'').toLowerCase().indexOf(kw)>=0 || c.innerText.toLowerCase().indexOf(kw)>=0;
+    c.style.display=hit?'':'none'; if(hit)n++;
+  });
+  document.querySelectorAll('.subsection').forEach(function(s){
+    var vis=s.querySelectorAll('.qcard:not([style*="display: none"])').length;
+    s.style.display = (!kw || vis>0) ? '' : 'none';
+  });
+  document.getElementById('empty').style.display=(kw && n===0)?'block':'none';
+  document.getElementById('count').textContent = kw ? ('匹配 '+n+' / 56 道') : ('共 56 道标准答案');
+});
+</script>
+</body>
+</html>
